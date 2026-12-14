@@ -20,6 +20,10 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
 input{font:inherit;font-size:20px;padding:12px 16px;border-radius:14px;border:2px solid #ffffff30;background:#0006;color:var(--ink);width:100%}
 .wrap{max-width:1240px;margin:0 auto;padding:32px clamp(16px,3vw,40px) 48px;display:grid;gap:28px}
 .mute{color:var(--mute)}
+.logos{display:inline-flex;justify-self:start;width:fit-content;align-items:center;gap:18px;background:#fff;border-radius:16px;padding:10px 18px;max-width:100%;flex-wrap:wrap}
+.logos img{height:64px;width:auto;display:block;max-width:100%}
+.logos.sm{gap:12px;padding:8px 12px;border-radius:12px}.logos.sm img{height:38px}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -32,6 +36,7 @@ input{font:inherit;font-size:20px;padding:12px 16px;border-radius:14px;border:2p
 @media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="wrap">
+ <div class="logos" style="padding:12px 22px"><img src="assets/bfc-logo.png" alt="Blackpool and The Fylde College"><img src="assets/school-of-computing.png" alt="Blackpool School of Computing"></div>
  <header class="top">
   <div>
    <h1>Quiz Hub</h1>

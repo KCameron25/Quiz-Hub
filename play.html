@@ -57,6 +57,10 @@ select{font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;backgrou
 .qa{display:block;font-size:14px;color:#8fe3a3;margin-top:2px}
 button.sm{min-height:40px;padding:6px 14px;font-size:14px}
 [hidden]{display:none!important}
+.logos{display:inline-flex;justify-self:start;width:fit-content;align-items:center;gap:18px;background:#fff;border-radius:16px;padding:10px 18px;max-width:100%;flex-wrap:wrap}
+.logos img{height:56px;width:auto;display:block;max-width:100%}
+.logos.sm{gap:12px;padding:8px 12px;border-radius:12px}.logos.sm img{height:38px}
+
 .pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#0003;border-radius:14px;padding:10px 12px}
 .pick input{width:84px;font-size:18px;padding:8px 10px;text-align:center}
 .pick button{background:var(--gold);color:#2b1d00}
@@ -171,6 +175,7 @@ const ord=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%10
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const cleanName=s=>String(s||'').replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁯]/g,'').replace(/\s+/g,' ').trim().slice(0,16);
 const view=h=>{app.innerHTML=h};
+const LOGOS=(sm)=>`<div class="logos${sm?' sm':''}"><img src="assets/bfc-logo.png" alt="Blackpool and The Fylde College"><img src="assets/school-of-computing.png" alt="Blackpool School of Computing"></div>`;
 const libsMissing=()=>typeof Peer==='undefined';
 
 const params=new URLSearchParams(location.search);
@@ -189,7 +194,8 @@ function hostSetup(){
   H.tab=H.tab||'settings';
   view(`<div class="wrap"><div class="hero">
    <div>
-    <a href="index.html" class="mute" style="font-weight:800;text-decoration:none">← All quizzes</a>
+    ${LOGOS()}
+    <div style="margin-top:18px"><a href="index.html" class="mute" style="font-weight:800;text-decoration:none">← All quizzes</a></div>
     <h1 style="margin-top:10px">${esc(TITLE)}</h1>
     <p style="font-size:20px;max-width:34em">${esc(DESC)}</p>
     <form id="joinForm" class="row" style="margin-top:22px;max-width:420px">
@@ -338,7 +344,7 @@ function renderLobby(){
     <div class="bar"><h1 style="font-size:clamp(36px,5vw,60px);color:var(--gold)">${esc(TITLE)}</h1><div class="count">${list.length} <span class="mute" style="font-size:22px">player${list.length===1?'':'s'}</span></div></div>
     <p class="mute" style="margin:0">${H.qs.length} questions · ${H.dur} seconds each · ${[...H.cats].map(c=>CATS[c].name).join(', ')}. Click a player to remove them.</p>
     <div class="players" id="players" style="flex:1">${list.length?list.map(p=>`<button class="pl ${p.online?'':'off'}" data-pid="${esc(p.pid)}" title="Remove ${esc(p.name)}"><span class="av">${esc(p.avatar)}</span>${esc(p.name)}</button>`).join(''):'<p class="mute" style="font-size:22px">Waiting for players to join…</p>'}</div>
-    <div class="row" style="justify-content:flex-end"><button class="ghost" id="fs">Full screen</button><button class="ghost" id="back">Change settings</button><button class="primary" id="start" ${list.length?'':'disabled'}>Start the quiz</button></div>
+    <div class="row" style="justify-content:flex-end">${LOGOS(true)}<span style="flex:1"></span><button class="ghost" id="fs">Full screen</button><button class="ghost" id="back">Change settings</button><button class="primary" id="start" ${list.length?'':'disabled'}>Start the quiz</button></div>
    </div></div></div>`);
   document.querySelectorAll('#players [data-pid]').forEach(b=>b.onclick=()=>kick(b.dataset.pid));
   $('#start').onclick=()=>{H.i=-1;nextQuestion()};
@@ -550,6 +556,7 @@ const P={peer:null,conn:null,pid:'',name:'',avatar:'',code:joinParam,tick:null,r
 function playerJoinForm(err){
   P.name=P.name||store.get('ffq-name')||'';P.avatar=P.avatar||store.get('ffq-av')||AVATARS[Math.floor(Math.random()*AVATARS.length)];
   view(`<div class="phone">
+   ${LOGOS(true)}
    <h1 style="font-size:40px;color:var(--gold)" id="ptitle">${esc(P.title||'Live quiz')}</h1>
    <p class="mute" style="margin:0">Game ${P.code.slice(0,3)} ${P.code.slice(3)}</p>
    <form id="jf" style="display:grid;gap:16px">

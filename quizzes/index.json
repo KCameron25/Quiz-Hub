@@ -13,10 +13,10 @@
   ]
  },
  {
-  "id": "nsfw-north-pole",
-  "title": "NSFW: North Pole Edition",
+  "id": "merry-ethicmas",
+  "title": "Merry Ethicmas",
   "emoji": "🎅",
-  "description": "Not Safe For Workshop: computing ethics and law with a Christmas twist.",
+  "description": "Computing ethics and law with a Christmas twist.",
   "questions": 12,
   "categories": [
    "Naughty List data",

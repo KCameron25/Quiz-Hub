@@ -11,5 +11,18 @@
    "Anime",
    "Video games"
   ]
+ },
+ {
+  "id": "nsfw-north-pole",
+  "title": "NSFW: North Pole Edition",
+  "emoji": "🎅",
+  "description": "Not Safe For Workshop: computing ethics and law with a Christmas twist.",
+  "questions": 12,
+  "categories": [
+   "Naughty List data",
+   "Hacking the Workshop",
+   "Santa’s algorithms",
+   "Workshop conduct"
+  ]
  }
 ]

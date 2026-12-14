@@ -1,0 +1,142 @@
+{
+ "title": "NSFW: North Pole Edition",
+ "emoji": "🎅",
+ "description": "Not Safe For Workshop: a short Christmas quiz on computing ethics and law. Data protection, the Computer Misuse Act, AI and professional conduct, all at the North Pole.",
+ "defaultCount": 12,
+ "categories": {
+  "data": {
+   "name": "Naughty List data"
+  },
+  "law": {
+   "name": "Hacking the Workshop"
+  },
+  "ai": {
+   "name": "Santa’s algorithms"
+  },
+  "work": {
+   "name": "Workshop conduct"
+  }
+ },
+ "questions": [
+  {
+   "c": "data",
+   "q": "Santa decides why and how every child’s name, address and behaviour record is used. Under UK GDPR, Santa is the…",
+   "a": [
+    "Data controller",
+    "Data processor",
+    "Data subject",
+    "Data protection officer"
+   ]
+  },
+  {
+   "c": "data",
+   "q": "A child asks Santa for a copy of everything the Naughty List holds about them. What is this request called?",
+   "a": [
+    "A subject access request",
+    "A freedom of information request",
+    "A data portability notice",
+    "A right to object claim"
+   ]
+  },
+  {
+   "c": "data",
+   "q": "How long does Santa normally have to respond to that request under UK GDPR?",
+   "a": [
+    "One month",
+    "One week",
+    "Three months",
+    "Until Christmas Eve"
+   ]
+  },
+  {
+   "c": "data",
+   "q": "The elves want to sell Nice List data to toy advertisers. Which data protection principle would this break?",
+   "a": [
+    "Purpose limitation",
+    "Storage limitation",
+    "Accuracy",
+    "Integrity and confidentiality"
+   ]
+  },
+  {
+   "c": "law",
+   "q": "The Grinch guesses an elf’s password and logs into the Workshop system “just to look around”. Under the Computer Misuse Act 1990 this is…",
+   "a": [
+    "Unauthorised access to computer material",
+    "Perfectly legal if nothing is changed",
+    "Only a breach of the elf’s contract",
+    "Copyright infringement"
+   ]
+  },
+  {
+   "c": "law",
+   "q": "The Grinch then launches ransomware that freezes the present-delivery system. Which section of the Computer Misuse Act covers acts that impair a computer’s operation?",
+   "a": [
+    "Section 3",
+    "Section 1",
+    "Section 2",
+    "Section 4"
+   ]
+  },
+  {
+   "c": "law",
+   "q": "An elf discovers a security flaw in the sleigh’s navigation software. What is the most ethical next step?",
+   "a": [
+    "Report it privately so it can be fixed",
+    "Post the details on social media",
+    "Exploit it to test how far it goes",
+    "Ignore it and hope nobody notices"
+   ]
+  },
+  {
+   "c": "ai",
+   "q": "Santa trains an AI on old lists, but it keeps marking children from one town as Naughty. What is the most likely cause?",
+   "a": [
+    "Bias in the training data",
+    "The AI needs a faster processor",
+    "Too much snow in that town",
+    "The model has too few layers"
+   ]
+  },
+  {
+   "c": "ai",
+   "q": "A child is put on the Naughty List by the AI with no reason given and no human check. Which principle is missing?",
+   "a": [
+    "Transparency and explainability",
+    "Data portability",
+    "Storage limitation",
+    "Open source licensing"
+   ]
+  },
+  {
+   "c": "ai",
+   "q": "Someone shares a fake but realistic AI video of Santa announcing Christmas is cancelled. What is this called?",
+   "a": [
+    "A deepfake",
+    "A meme",
+    "A Trojan",
+    "A captcha"
+   ]
+  },
+  {
+   "c": "work",
+   "q": "An elf gets an urgent email “from Santa” asking them to buy gift cards and send the codes. What is this?",
+   "a": [
+    "A phishing scam",
+    "A software update",
+    "A denial-of-service attack",
+    "A firewall alert"
+   ]
+  },
+  {
+   "c": "work",
+   "q": "Which of these is one of the four key principles of the BCS Code of Conduct?",
+   "a": [
+    "Public interest",
+    "Profit maximisation",
+    "Brand loyalty",
+    "Customer retention"
+   ]
+  }
+ ]
+}

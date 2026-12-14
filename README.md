@@ -31,6 +31,12 @@ To use a random selection, type a number next to **Randomly pick** and select **
 2. Edit the `title`, `description`, `categories` and `questions`. Each question has a category key `c`, the question `q` and exactly four answers in `a`. **The first answer is always the correct one** (answers are shuffled when the game starts).
 3. Add an entry to `quizzes/index.json` with the same `id` (the file name without `.json`), a title, an emoji, a short description, the number of questions and the category names.
 
+### Adding your own questions
+
+On the **Questions** tab, select **+ Add a question**. Choose a category (or *Your questions* for a new one), type the question, the correct answer and three wrong answers, then **Save question**. Your questions show a *Yours* badge and can be edited or deleted.
+
+They're saved in that browser only. To make them permanent on every computer, select **Download quiz file**. It downloads the whole quiz with your questions included, named the same as the quiz (for example `merry-ethicmas.json`). Upload it to the `quizzes` folder on GitHub to replace the old file, and update the question count in `quizzes/index.json`.
+
 ### Quiz themes
 
 Each quiz's look is set by the `theme` in its entry in `quizzes/index.json`: `bg` (background), `glow1` and `glow2` (the two background glows), `card` (panels and buttons), `ink` (text), `mute` (secondary text), `accent` (titles and main buttons), `onAccent` (text on accent buttons), `lead` (the leader's row on the leaderboard) and `snow` (true or false). Colours are hex codes such as `#0b3527`. The Quiz Hub itself uses the School of Computing look and isn't affected by quiz themes.

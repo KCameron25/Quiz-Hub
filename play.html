@@ -50,9 +50,19 @@ select{font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;backgrou
 .tabs button[aria-selected=true]{background:var(--card);box-shadow:inset 0 0 0 2px var(--gold)}
 .qlist{max-height:46vh;overflow:auto;display:grid;gap:14px;padding-right:6px}
 .qcat h3{font-family:"Baloo 2";font-size:20px;color:var(--gold);margin:0 0 6px}
-.qi{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:#0003;margin-bottom:6px;cursor:pointer}
+.qi{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:#0003;margin-bottom:6px}
+.qi label{flex:1;cursor:pointer}
+.qi .qedit{min-height:34px;padding:4px 12px}
+.yours{display:inline-block;background:var(--gold);color:var(--on);border-radius:999px;padding:0 8px;font-size:12px;font-weight:800;vertical-align:1px}
+.qform{display:grid;gap:10px;background:#0004;border:2px solid var(--gold);border-radius:16px;padding:14px}
+.qform h3{font-family:"Baloo 2";font-size:22px;margin:0;color:var(--gold)}
+.qform input,.qform textarea,.qform select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid #ffffff30;background:#0006;color:var(--ink);width:100%}
+.qform textarea{resize:vertical}
+.qform input.ok{border-color:#3fbf63}
+.qf3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:700px){.qf3{grid-template-columns:minmax(0,1fr)}}
 .qi input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--gold)}
-.qi:has(input:not(:checked)){opacity:.5}
+.qi:has(input:not(:checked)) label{opacity:.5}
 .qq{display:block;font-weight:700;font-size:15px;line-height:1.35}
 .qa{display:block;font-size:14px;color:#8fe3a3;margin-top:2px}
 button.sm{min-height:40px;padding:6px 14px;font-size:14px}
@@ -155,7 +165,7 @@ button.pl:hover{background:#7a1f2b}
 <script>
 {
 /* ---------- Question bank: a[0] is always the correct answer (shuffled at game start) ---------- */
-let CATS={},BANK=[],TITLE='Quiz',DESC='',QUIZ='';
+let CATS={},BANK=[],BASE=[],CUSTOM=[],TITLE='Quiz',DESC='',QUIZ='';
 const AVATARS=['🎅','🤶','🧝','🦌','⛄','🐧','🐻‍❄️','🎄','🍪','🎁','⭐','🔔','🐱','🐶','🦊','🐼','🐸','🦄','🐙','🐲','👾','🎮','🍜','🥷','🍙','🦖','🐨','🐯'];
 const SHAPES=[
  '<svg class="shape" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 23 21H1z"/></svg>',
@@ -228,6 +238,16 @@ function hostSetup(){
     </div>
     <div id="p-questions" role="tabpanel" aria-labelledby="t-questions" style="display:grid;gap:10px">
      <div class="row" style="justify-content:space-between"><span class="mute" style="font-weight:700">Untick a question to leave it out. Answers are shown here, so set this up before the projector is on.</span><span class="row" style="gap:8px"><button type="button" class="ghost sm" id="qall">Include all</button><button type="button" class="ghost sm" id="qnone">Exclude all</button></span></div>
+     <div class="row" style="gap:8px"><button type="button" class="sm" id="qadd" style="background:var(--gold);color:var(--on)">+ Add a question</button><button type="button" class="ghost sm" id="qdl">Download quiz file</button></div>
+     <div id="qform" class="qform" hidden>
+      <h3 id="qf-title">Add a question</h3>
+      <label class="f">Category<select id="qf-cat"></select></label>
+      <label class="f">Question<textarea id="qf-q" rows="2" maxlength="220"></textarea></label>
+      <label class="f">Correct answer<input id="qf-a0" maxlength="90" class="ok"></label>
+      <div class="qf3"><label class="f">Wrong answer 1<input id="qf-a1" maxlength="90"></label><label class="f">Wrong answer 2<input id="qf-a2" maxlength="90"></label><label class="f">Wrong answer 3<input id="qf-a3" maxlength="90"></label></div>
+      <p class="err" id="qf-err" hidden></p>
+      <div class="row" style="gap:8px"><button type="button" class="sm" id="qf-save" style="background:var(--gold);color:var(--on)">Save question</button><button type="button" class="ghost sm" id="qf-cancel">Cancel</button><span style="flex:1"></span><button type="button" class="ghost sm" id="qf-del" hidden>Delete</button></div>
+     </div>
      <div class="pick"><label for="pickn" style="font-weight:800">Randomly pick</label><input id="pickn" type="number" min="1" max="${BANK.length}" value="${Math.min(15,BANK.length)}" inputmode="numeric"><span style="font-weight:800">questions</span><button type="button" class="sm" id="pickgo">🎲 Pick</button></div>
      <p class="mute" id="pickmsg" style="margin:0;font-size:14px" aria-live="polite"></p>
      <div class="qlist" id="qlist"></div>
@@ -240,6 +260,12 @@ function hostSetup(){
   $('#t-settings').onclick=()=>showTab('settings');
   $('#t-questions').onclick=()=>showTab('questions');
   $('#pickgo').onclick=randomPick;
+  $('#qadd').onclick=()=>{showTab('questions');openQForm(null)};
+  $('#qdl').onclick=downloadQuiz;
+  $('#qf-save').onclick=submitQForm;
+  $('#qf-cancel').onclick=closeQForm;
+  $('#qf-del').onclick=()=>{if(H.editing)deleteCustom(H.editing)};
+  $('#qform').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();submitQForm()}};
   $('#pickn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();randomPick()}};
   $('#order').onchange=()=>{H.order=$('#order').value};
   $('#qall').onclick=()=>{H.excl.clear();saveExcl();renderQList();refreshSetup()};
@@ -273,11 +299,63 @@ function showTab(t){
   H.tab=t;
   for(const k of ['settings','questions']){const on=k===t;$('#t-'+k).setAttribute('aria-selected',on);$('#p-'+k).hidden=!on}
 }
+/* ---------- custom questions (saved in this browser) ---------- */
+const CUSTOM_CAT='custom';
+function customKey(){return 'ffq-custom-'+QUIZ}
+function loadCustom(){try{const a=JSON.parse(localStorage.getItem(customKey())||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.q==='string'&&Array.isArray(x.a)&&x.a.length===4&&typeof x.c==='string'):[]}catch(e){return[]}}
+function saveCustom(){try{localStorage.setItem(customKey(),JSON.stringify(CUSTOM.map(({id,c,q,a})=>({id,c,q,a}))));return true}catch(e){return false}}
+function mergeCustom(){
+  if(CUSTOM.some(x=>x.c===CUSTOM_CAT)){if(!CATS[CUSTOM_CAT])CATS[CUSTOM_CAT]={name:'Your questions'}}
+  else if(CATS[CUSTOM_CAT]&&!BASE.some(q=>q.c===CUSTOM_CAT))delete CATS[CUSTOM_CAT];
+  const inBase=new Set(BASE.map(q=>q.q.toLowerCase()));
+  BANK=BASE.concat(CUSTOM.filter(x=>CATS[x.c]&&!inBase.has(x.q.toLowerCase())).map(x=>({...x,custom:true})));
+}
+function openQForm(item){
+  H.editing=item?item.id:null;
+  const f=$('#qform');f.hidden=false;
+  $('#qf-title').textContent=item?'Edit your question':'Add a question';
+  $('#qf-cat').innerHTML=Object.entries(CATS).filter(([k])=>k!==CUSTOM_CAT).map(([k,v])=>`<option value="${esc(k)}">${esc(v.name)}</option>`).join('')+`<option value="${CUSTOM_CAT}">Your questions (new category)</option>`;
+  $('#qf-cat').value=item?item.c:CUSTOM_CAT;
+  $('#qf-q').value=item?item.q:'';
+  ['a0','a1','a2','a3'].forEach((k,i)=>$('#qf-'+k).value=item?item.a[i]:'');
+  $('#qf-err').hidden=true;$('#qf-del').hidden=!item;
+  $('#qf-q').focus();
+}
+function closeQForm(){$('#qform').hidden=true;H.editing=null}
+function submitQForm(){
+  const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
+  const q=clean($('#qf-q').value).slice(0,220);
+  const a=['a0','a1','a2','a3'].map(k=>clean($('#qf-'+k).value).slice(0,90));
+  const c=$('#qf-cat').value;
+  const err=m=>{const e=$('#qf-err');e.textContent=m;e.hidden=false};
+  if(q.length<5)return err('Type a question.');
+  if(a.some(x=>!x))return err('Fill in the correct answer and all three wrong answers.');
+  if(new Set(a.map(x=>x.toLowerCase())).size<4)return err('All four answers need to be different.');
+  if(BANK.some(x=>x.q.toLowerCase()===q.toLowerCase()&&x.id!==H.editing))return err('That question is already in the list.');
+  if(H.editing){const it=CUSTOM.find(x=>x.id===H.editing);if(it){H.excl.delete(it.q);Object.assign(it,{c,q,a})}}
+  else CUSTOM.push({id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),c,q,a});
+  if(!saveCustom())return err('Couldn’t save in this browser (storage may be blocked).');
+  const wasEdit=!!H.editing;saveExcl();mergeCustom();closeQForm();renderQList();refreshSetup();
+  $('#pickmsg').textContent=wasEdit?'Question updated.':'Question added and saved in this browser.';
+}
+function deleteCustom(id){
+  const it=CUSTOM.find(x=>x.id===id);if(!it)return;
+  CUSTOM=CUSTOM.filter(x=>x.id!==id);H.excl.delete(it.q);saveCustom();saveExcl();mergeCustom();closeQForm();renderQList();refreshSetup();
+  $('#pickmsg').textContent='Question deleted.';
+}
+function downloadQuiz(){
+  const cats={...CATS};
+  const data={...H.quizData,categories:cats,questions:BANK.map(({c,q,a})=>({c,q,a}))};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));a.download=QUIZ+'.json';document.body.appendChild(a);a.click();a.remove();
+  $('#pickmsg').textContent=`Downloaded ${QUIZ}.json. Upload it to the quizzes folder on GitHub to make your questions permanent on every computer.`;
+}
+
 function renderQList(){
   $('#qlist').innerHTML=Object.entries(CATS).map(([k,v])=>{
     const qs=BANK.filter(q=>q.c===k);if(!qs.length)return'';
-    return`<div class="qcat"><h3>${esc(v.name)}</h3>${qs.map(q=>{const i=BANK.indexOf(q);return`<label class="qi"><input type="checkbox" data-i="${i}" ${H.excl.has(q.q)?'':'checked'}><span><span class="qq">${esc(q.q)}</span><span class="qa">✓ ${esc(q.a[0])}</span></span></label>`}).join('')}</div>`;
+    return`<div class="qcat"><h3>${esc(v.name)}</h3>${qs.map(q=>{const i=BANK.indexOf(q);return`<div class="qi"><input type="checkbox" id="qi${i}" data-i="${i}" ${H.excl.has(q.q)?'':'checked'}><label for="qi${i}"><span class="qq">${q.custom?'<span class="yours">Yours</span> ':''}${esc(q.q)}</span><span class="qa">✓ ${esc(q.a[0])}</span></label>${q.custom?`<button type="button" class="ghost sm qedit" data-id="${esc(q.id)}">Edit</button>`:''}</div>`}).join('')}</div>`;
   }).join('');
+  document.querySelectorAll('#qlist .qedit').forEach(b=>b.onclick=()=>openQForm(CUSTOM.find(x=>x.id===b.dataset.id)));
   document.querySelectorAll('#qlist input').forEach(b=>b.onchange=()=>{const q=BANK[+b.dataset.i];if(b.checked)H.excl.delete(q.q);else H.excl.add(q.q);saveExcl();refreshSetup()});
 }
 function refreshSetup(){
@@ -656,7 +734,8 @@ else{
   if(!/^[a-z0-9-]{1,60}$/.test(id))location.replace('index.html');
   else (fetch('quizzes/index.json',{cache:'no-store'}).then(r=>r.json()).then(l=>{const e=Array.isArray(l)&&l.find(x=>x.id===id);if(e)applyTheme(e.theme)}).catch(()=>{}),fetch('quizzes/'+id+'.json',{cache:'no-store'})).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
     QUIZ=id;TITLE=String(d.title||'Live quiz');DESC=String(d.description||'');CATS=d.categories||{};
-    BANK=(d.questions||[]).filter(q=>q&&CATS[q.c]&&typeof q.q==='string'&&Array.isArray(q.a)&&q.a.length===4);
+    BASE=(d.questions||[]).filter(q=>q&&CATS[q.c]&&typeof q.q==='string'&&Array.isArray(q.a)&&q.a.length===4);
+    H.quizData=d;CUSTOM=loadCustom();mergeCustom();
     H.cats=new Set(Object.keys(CATS));H.count=Math.min(+d.defaultCount||16,BANK.length);
     document.title=TITLE;hostSetup();
   }).catch(()=>view(`<div class="wrap center"><h2 style="font-size:40px">Quiz not found</h2><p class="mute">Couldn’t load that quiz.</p><a class="primary" href="index.html" style="padding:12px 22px;border-radius:14px;text-decoration:none">Back to all quizzes</a></div>`));

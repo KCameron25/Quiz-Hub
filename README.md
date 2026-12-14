@@ -1,18 +1,31 @@
-# Festive Frenzy
+# Quiz Hub
 
-A live, Kahoot-style Christmas quiz on films, TV shows, anime and video games.
+Live, Kahoot-style classroom quizzes. The host picks a quiz on the projector; students join on their phones with a nickname and avatar.
+
+## Files
+
+- `index.html`: the Quiz Hub home page. The host chooses a quiz here, and students can also type a game code here to join.
+- `play.html`: the quiz engine (lobby, QR code, questions, leaderboard, podium). Open it as `play.html?quiz=<quiz-id>`.
+- `quizzes/index.json`: the list of quizzes shown on the home page.
+- `quizzes/<quiz-id>.json`: the questions for one quiz.
 
 ## How to run a game
 
-1. Open the GitHub Pages address for this repository on the projector.
-2. Choose the categories, number of questions and time per question, then select **Open the lobby**.
-3. Students scan the QR code (or go to the address and enter the 6-digit code), choose a nickname and an avatar, and join.
-4. Select **Start the quiz**. Faster correct answers score more, with a bonus for answer streaks.
-5. At the end you can download the results as a CSV, play again with the same players, or start a new game.
+1. Open the site on the projector and choose a quiz.
+2. Pick the categories, number of questions and time per question, then select **Open the lobby**.
+3. Students scan the QR code (or open the site and enter the 6-digit code), choose a nickname and an avatar, and join.
+4. Select **Start the quiz**. Faster correct answers score more, with a bonus for streaks. After each question the leaderboard appears with highlights (On fire, Fastest finger, Biggest climber, Snowed under).
+5. Use the buttons or the arrow keys to move on or go back. At the end you can see the full leaderboard, download results as a CSV, play again, or start a new game.
 
 Click a player's name in the lobby to remove them.
 
+## Adding a quiz
+
+1. Copy `quizzes/geek-festive-frenzy.json` to a new file, for example `quizzes/cyber-basics.json`. Use lower-case letters, numbers and hyphens in the name.
+2. Edit the `title`, `description`, `categories` and `questions`. Each question has a category key `c`, the question `q` and exactly four answers in `a`. **The first answer is always the correct one** (answers are shuffled when the game starts).
+3. Add an entry to `quizzes/index.json` with the same `id` (the file name without `.json`), a title, an emoji, a short description, the number of questions and the category names.
+
 ## Notes
 
-- Everything is in `index.html`. Questions are in the `BANK` array near the top of the script, and the first answer in each list is the correct one (answers are shuffled when a game starts).
-- Phones connect to the host screen through the free PeerJS service. It won't connect inside preview windows (such as the Claude app's preview), so always open it in a normal browser. If a network blocks it, a phone hotspot usually works.
+- Phones connect to the host screen through the free PeerJS service. It won't connect inside preview windows (such as the Claude app's preview), so always open the site in a normal browser. If a network blocks it, a phone hotspot usually works.
+- The home page is for choosing which quiz to host, but it isn't password-protected. Students are normally sent straight to the game by the QR code.

@@ -1,0 +1,281 @@
+{
+ "title": "Geek Festive Frenzy",
+ "emoji": "🎄",
+ "description": "A live Christmas quiz on films, TV, anime and games. Put this screen on the projector, students scan the QR code, pick a nickname and avatar, and race to answer.",
+ "categories": {
+  "movies": {
+   "name": "Christmas films"
+  },
+  "tv": {
+   "name": "TV shows"
+  },
+  "anime": {
+   "name": "Anime"
+  },
+  "games": {
+   "name": "Video games"
+  }
+ },
+ "questions": [
+  {
+   "c": "movies",
+   "q": "In Home Alone, where are the McCallisters flying when they leave Kevin behind?",
+   "a": [
+    "Paris",
+    "New York",
+    "Florida",
+    "London"
+   ]
+  },
+  {
+   "c": "movies",
+   "q": "In Elf, what does Buddy pour all over his spaghetti?",
+   "a": [
+    "Maple syrup",
+    "Gravy",
+    "Custard",
+    "Chocolate milk"
+   ]
+  },
+  {
+   "c": "movies",
+   "q": "What is the name of the skyscraper in Die Hard?",
+   "a": [
+    "Nakatomi Plaza",
+    "Gennero Tower",
+    "Shinra Building",
+    "Takagi Centre"
+   ]
+  },
+  {
+   "c": "movies",
+   "q": "Who plays Ebenezer Scrooge in The Muppet Christmas Carol?",
+   "a": [
+    "Michael Caine",
+    "Patrick Stewart",
+    "Bill Murray",
+    "Jim Carrey"
+   ]
+  },
+  {
+   "c": "movies",
+   "q": "In Love Actually, which job does Hugh Grant’s character have?",
+   "a": [
+    "Prime Minister",
+    "Rock star",
+    "Writer",
+    "Schoolteacher"
+   ]
+  },
+  {
+   "c": "movies",
+   "q": "In The Polar Express, what is the “first gift of Christmas”?",
+   "a": [
+    "A sleigh bell",
+    "A golden ticket",
+    "A snow globe",
+    "A toy train"
+   ]
+  },
+  {
+   "c": "movies",
+   "q": "Which of these is NOT one of the three rules for looking after a Mogwai in Gremlins?",
+   "a": [
+    "Never let it sleep after sunrise",
+    "Keep it away from bright light",
+    "Don’t get it wet",
+    "Never feed it after midnight"
+   ]
+  },
+  {
+   "c": "movies",
+   "q": "In It’s a Wonderful Life, what is the name of the angel who helps George Bailey?",
+   "a": [
+    "Clarence",
+    "Gabriel",
+    "Harold",
+    "Bernard"
+   ]
+  },
+  {
+   "c": "tv",
+   "q": "At the end of the 2019 Gavin & Stacey Christmas special, who proposes to whom?",
+   "a": [
+    "Nessa proposes to Smithy",
+    "Smithy proposes to Nessa",
+    "Bryn proposes to Pam",
+    "Gavin proposes to Stacey"
+   ]
+  },
+  {
+   "c": "tv",
+   "q": "Which Doctor made his full debut in the 2005 Doctor Who Christmas special “The Christmas Invasion”?",
+   "a": [
+    "David Tennant",
+    "Matt Smith",
+    "Peter Capaldi",
+    "Christopher Eccleston"
+   ]
+  },
+  {
+   "c": "tv",
+   "q": "In Friends, what does Ross dress up as to teach Ben about Hanukkah?",
+   "a": [
+    "The Holiday Armadillo",
+    "The Hanukkah Penguin",
+    "A festive reindeer",
+    "The Dreidel Dragon"
+   ]
+  },
+  {
+   "c": "tv",
+   "q": "In the very first full episode of The Simpsons, a Christmas special, which pet do the family get?",
+   "a": [
+    "Santa’s Little Helper",
+    "Snowball II",
+    "Pinchy the lobster",
+    "Stampy the elephant"
+   ]
+  },
+  {
+   "c": "tv",
+   "q": "In the Only Fools and Horses Christmas special “Heroes and Villains”, Del and Rodney go to a party dressed as…",
+   "a": [
+    "Batman and Robin",
+    "Laurel and Hardy",
+    "Santa and an elf",
+    "Mario and Luigi"
+   ]
+  },
+  {
+   "c": "tv",
+   "q": "Which Christmas animation features the song “Walking in the Air”?",
+   "a": [
+    "The Snowman",
+    "The Gruffalo",
+    "Father Christmas",
+    "Stick Man"
+   ]
+  },
+  {
+   "c": "anime",
+   "q": "In Satoshi Kon’s Tokyo Godfathers, what do three homeless friends find on Christmas Eve?",
+   "a": [
+    "An abandoned baby",
+    "A winning lottery ticket",
+    "A lost dog",
+    "A bag of cash"
+   ]
+  },
+  {
+   "c": "anime",
+   "q": "Which Pokémon carries food in its tail like a sack and is known for delivering presents?",
+   "a": [
+    "Delibird",
+    "Snorunt",
+    "Spheal",
+    "Cubchoo"
+   ]
+  },
+  {
+   "c": "anime",
+   "q": "In Spirited Away, what happens to Chihiro’s parents?",
+   "a": [
+    "They are turned into pigs",
+    "They are turned to stone",
+    "They fall asleep for 100 years",
+    "They become dragons"
+   ]
+  },
+  {
+   "c": "anime",
+   "q": "What is Naruto Uzumaki’s favourite food?",
+   "a": [
+    "Ramen",
+    "Sushi",
+    "Dumplings",
+    "Curry"
+   ]
+  },
+  {
+   "c": "anime",
+   "q": "In Death Note, which fruit is the shinigami Ryuk obsessed with?",
+   "a": [
+    "Apples",
+    "Strawberries",
+    "Peaches",
+    "Grapes"
+   ]
+  },
+  {
+   "c": "anime",
+   "q": "In Spy x Family, what secret power does Anya have?",
+   "a": [
+    "She can read minds",
+    "She can see the future",
+    "She can turn invisible",
+    "She can talk to animals"
+   ]
+  },
+  {
+   "c": "games",
+   "q": "What is the name of Fortnite’s annual winter holiday event?",
+   "a": [
+    "Winterfest",
+    "Frostival",
+    "Snowdown",
+    "Yuletide Royale"
+   ]
+  },
+  {
+   "c": "games",
+   "q": "In Animal Crossing: New Horizons, which reindeer runs Toy Day on 24 December?",
+   "a": [
+    "Jingle",
+    "Rudolph",
+    "Blitzen",
+    "Comet"
+   ]
+  },
+  {
+   "c": "games",
+   "q": "In Minecraft Java Edition, what do chests turn into from 24 to 26 December?",
+   "a": [
+    "Christmas presents",
+    "Snowmen",
+    "Gingerbread houses",
+    "Stockings"
+   ]
+  },
+  {
+   "c": "games",
+   "q": "In Stardew Valley, what happens at the Feast of the Winter Star?",
+   "a": [
+    "A secret gift exchange",
+    "An ice-fishing contest",
+    "A snowball fight",
+    "A sled race"
+   ]
+  },
+  {
+   "c": "games",
+   "q": "Which of these is a snowy level in Super Mario 64?",
+   "a": [
+    "Cool, Cool Mountain",
+    "Lethal Lava Land",
+    "Shifting Sand Land",
+    "Tick Tock Clock"
+   ]
+  },
+  {
+   "c": "games",
+   "q": "Which Mario Kart track is an icy, frozen course?",
+   "a": [
+    "Sherbet Land",
+    "Coconut Mall",
+    "Moo Moo Meadows",
+    "Dry Dry Desert"
+   ]
+  }
+ ]
+}

@@ -3,582 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Festive Frenzy quiz</title>
-<meta name="description" content="A live, Kahoot-style Christmas quiz. The host shows a QR code on the big screen; players join on their phones with a nickname and avatar and race to answer questions on Christmas films, TV, anime and games.">
+<title>Quiz Hub</title>
+<meta name="description" content="Pick a live classroom quiz to host on the big screen, or enter a game code to join one on your phone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b3527;--bg2:#0f4a36;--card:#13573f;--ink:#fff8ec;--mute:#b9d7c8;--gold:#f2c14e;--red:#d62839;
---a0:#d62839;--a1:#1d6fd6;--a2:#d99a00;--a3:#239a3b;color-scheme:dark}
+:root{--bg:#0b3527;--card:#13573f;--ink:#fff8ec;--mute:#b9d7c8;--gold:#f2c14e;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:radial-gradient(ellipse at 20% 0%,#16634a 0,transparent 55%),radial-gradient(ellipse at 90% 100%,#5a1420 0,transparent 50%),var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.big{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
-button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 22px;font-weight:800;color:var(--ink);background:var(--card)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-button:disabled{opacity:.45;cursor:not-allowed}
-.primary{background:var(--gold);color:#2b1d00;font-size:20px}
-.ghost{background:transparent;border:2px solid #ffffff40}
-input{font:inherit;font-size:20px;width:100%;padding:12px 16px;border-radius:14px;border:2px solid #ffffff30;background:#0006;color:var(--ink)}
-.wrap{max-width:1240px;margin:0 auto;padding:24px clamp(16px,3vw,40px);min-height:100%;display:flex;flex-direction:column;gap:20px}
-.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 20% 0%,#16634a 0,transparent 55%),radial-gradient(ellipse at 90% 100%,#5a1420 0,transparent 50%),var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+button,.btn{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 22px;font-weight:800;color:#2b1d00;background:var(--gold);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.ghost{background:transparent;color:var(--ink);border:2px solid #ffffff40}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+input{font:inherit;font-size:20px;padding:12px 16px;border-radius:14px;border:2px solid #ffffff30;background:#0006;color:var(--ink);width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:32px clamp(16px,3vw,40px) 48px;display:grid;gap:28px}
 .mute{color:var(--mute)}
-.err{color:#ffb3bb;font-weight:800}
-.snow{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(2px 2px at 20px 30px,#fff8 50%,transparent 51%),radial-gradient(3px 3px at 120px 80px,#fff6 50%,transparent 51%),radial-gradient(2px 2px at 200px 160px,#fff7 50%,transparent 51%),radial-gradient(2px 2px at 60px 200px,#fff5 50%,transparent 51%);background-size:240px 240px;animation:snow 18s linear infinite}
-@keyframes snow{to{background-position:0 240px,40px 240px,-30px 240px,20px 240px}}
-#app{position:relative;z-index:1;min-height:100%}
-.shape{width:1.4em;height:1.4em;flex:none;fill:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="snow" aria-hidden="true"></div>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
+.top h1{font-size:clamp(48px,7vw,84px);color:var(--gold)}
+.join{background:#00000038;border:1px solid #ffffff1f;border-radius:22px;padding:20px;display:grid;gap:10px}
+.join form{display:flex;gap:10px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap">
+ <header class="top">
+  <div>
+   <h1>Quiz Hub</h1>
+   <p style="font-size:20px;max-width:34em;margin:12px 0 0">Choose a quiz to host on the big screen. Students join on their phones by scanning the QR code in the lobby.</p>
+  </div>
+  <div class="join">
+   <label for="code" style="font-weight:800">Joining a game? Enter the code on the big screen</label>
+   <form id="jf"><input id="code" inputmode="numeric" maxlength="7" placeholder="6-digit code" autocomplete="off"><button>Join</button></form>
+   <p id="jerr" class="mute" hidden style="margin:0">Codes are 6 digits.</p>
+  </div>
+ </header>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;flex:1}
-.hero h1{font-size:clamp(44px,7vw,88px);color:var(--gold)}
-.hero h1 span{display:block;color:var(--ink)}
-.panel{background:#00000038;border:1px solid #ffffff1f;border-radius:22px;padding:22px}
-.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.cat{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--card);border:2px solid transparent;cursor:pointer;font-weight:800}
-.cat input{width:22px;height:22px;accent-color:var(--gold)}
-.cat:has(input:checked){border-color:var(--gold)}
-select{font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;background:#0006;color:var(--ink);border:2px solid #ffffff30;min-height:48px}
-label.f{display:grid;gap:6px;font-weight:700}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border-radius:22px;padding:22px;display:grid;gap:12px;align-content:start;box-shadow:inset 0 -6px 0 #0003}
+.card .em{font-size:54px;line-height:1}
+.card h2{font-size:32px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:#0004;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+.card .btn{justify-self:start;margin-top:6px}
 </style>
-<div id="app"><div class="wrap"><h1 class="big" style="font-size:48px;color:#f2c14e">Festive Frenzy</h1><p class="mute">Loading the quiz…</p></div></div>
+ <section>
+  <h2 style="font-size:28px;margin-bottom:14px">Quizzes</h2>
+  <div class="grid" id="list"><p class="mute">Loading quizzes…</p></div>
+ </section>
+</div>
 
-<style>
-/* lobby */
-.lobby{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;flex:1}
-.qr{background:#fff;border-radius:22px;padding:16px;aspect-ratio:1}
-.qr svg{width:100%;height:100%;display:block}
-.code{font-family:"Baloo 2";font-size:clamp(44px,6vw,72px);letter-spacing:.08em;color:var(--gold);line-height:1}
-.url{word-break:break-all;font-weight:700;font-size:15px}
-.players{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
-.pl{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--card);font-weight:800;font-size:19px;animation:pop .35s ease-out;min-height:48px}
-.pl .av{font-size:28px;line-height:1}
-.pl.off{opacity:.45}
-button.pl:hover{background:#7a1f2b}
-@keyframes pop{from{transform:scale(.6);opacity:0}}
-.count{font-family:"Baloo 2";font-size:40px}
-@media(max-width:800px){.lobby{grid-template-columns:minmax(0,1fr)}.qr{max-width:320px}}
-/* game */
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.chip{padding:6px 14px;border-radius:999px;font-weight:800;background:var(--card)}
-.timer{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-family:"Baloo 2";font-size:44px;background:conic-gradient(var(--gold) var(--p,100%),#ffffff22 0)}
-.timer b{width:76px;height:76px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
-.qtext{font-size:clamp(30px,4.4vw,58px);text-align:center;margin:10px auto;max-width:1000px}
-.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:auto}
-.ans{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:18px;font-weight:800;font-size:clamp(20px,2.6vw,32px);min-height:96px;color:#fff;box-shadow:inset 0 -6px 0 #0003;transition:opacity .3s,transform .3s}
-.ans.dim{opacity:.28}
-.ans.win{transform:scale(1.02);outline:5px solid #fff}
-.ans .n{margin-left:auto;font-family:"Baloo 2";font-size:1.1em}
-.a0{background:var(--a0)}.a1{background:var(--a1)}.a2{background:var(--a2)}.a3{background:var(--a3)}
-.center{flex:1;display:grid;place-items:center;text-align:center;align-content:center;gap:14px}
-.mega{font-size:clamp(56px,10vw,130px);color:var(--gold)}
-/* board */
-.board{display:grid;gap:10px;max-width:900px;width:100%;margin:0 auto}
-.brow{display:grid;grid-template-columns:48px 44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 18px;border-radius:16px;background:var(--card);font-weight:800;font-size:22px;animation:pop .4s ease-out backwards}
-.brow .r{font-family:"Baloo 2";font-size:28px;color:var(--gold)}
-.brow .av{font-size:32px}
-.brow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.brow small{color:var(--gold);font-size:15px;margin-left:8px}
-.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;max-width:900px;width:100%;margin:0 auto}
-.pod{text-align:center;display:grid;gap:8px;justify-items:center}
-.pod .av{font-size:64px;line-height:1}
-.pod .nm{font-weight:800;font-size:24px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.step{width:100%;border-radius:16px 16px 0 0;display:grid;place-items:start center;padding-top:14px;font-family:"Baloo 2";font-size:56px;animation:rise .9s ease-out backwards}
-.boardgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start;position:relative;z-index:1}
-.board.long{max-height:62vh;overflow:auto;padding-right:4px}
-.brow.lead{background:linear-gradient(90deg,#8a6a12,var(--card));box-shadow:0 0 0 3px var(--gold)}
-.brow small.up{color:#8fe3a3}
-.hls{display:grid;gap:12px;position:relative;z-index:1}
-.hls.row3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.hl{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:18px;background:#00000040;border:1px solid #ffffff22;animation:pop .5s ease-out backwards;animation-delay:.5s}
-.hi{font-size:38px;line-height:1}
-.ht{font-family:"Baloo 2";font-size:24px;color:var(--gold);line-height:1.1;margin-bottom:4px}
-.hp{display:flex;gap:8px;align-items:center;font-weight:800;font-size:19px}
-.hp .av{font-size:24px}.hp .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hp b{margin-left:auto;white-space:nowrap}
-.wrap>*:not(.confetti){position:relative;z-index:1}
-.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
-@keyframes fall{to{top:110vh;transform:rotate(720deg) translateX(40px)}}
-.autobar{height:6px;border-radius:6px;background:#ffffff22;overflow:hidden}
-.autobar i{display:block;height:100%;background:var(--gold);animation:fill 5s linear forwards}
-@keyframes fill{from{width:0}to{width:100%}}
-@media(max-width:900px){.boardgrid{grid-template-columns:minmax(0,1fr)}}
-@keyframes rise{from{transform:scaleY(0);transform-origin:bottom}}
-</style>
-
-<style>
-/* phone */
-.phone{max-width:560px;margin:0 auto;padding:18px 16px;min-height:100dvh;display:flex;flex-direction:column;gap:16px}
-.avs{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}
-.avs button{font-size:32px;padding:0;min-height:58px;background:#0004;border:3px solid transparent}
-.avs button[aria-pressed=true]{border-color:var(--gold);background:var(--card)}
-.me{display:flex;align-items:center;gap:10px;font-weight:800;justify-content:space-between}
-.me .av{font-size:30px}
-.pbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:1;min-height:340px}
-.pbtns button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;font-size:19px;line-height:1.2;border-radius:18px;box-shadow:inset 0 -6px 0 #0003;padding:14px}
-.pbtns .shape{width:44px;height:44px}
-.full{flex:1;display:grid;place-items:center;align-content:center;text-align:center;gap:12px;border-radius:24px;padding:28px}
-.good{background:#1f8a3a}.bad{background:#a51f32}
-.pq{font-weight:800;font-size:18px}
-.tbar{height:8px;border-radius:8px;background:#ffffff25;overflow:hidden}
-.tbar i{display:block;height:100%;background:var(--gold);width:100%}
-</style>
-
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 {
-/* ---------- Question bank: a[0] is always the correct answer (shuffled at game start) ---------- */
-const CATS={
-  movies:{name:'Christmas films'},
-  tv:{name:'TV shows'},
-  anime:{name:'Anime'},
-  games:{name:'Video games'}
-};
-const BANK=[
- {c:'movies',q:'In Home Alone, where are the McCallisters flying when they leave Kevin behind?',a:['Paris','New York','Florida','London']},
- {c:'movies',q:'In Elf, what does Buddy pour all over his spaghetti?',a:['Maple syrup','Gravy','Custard','Chocolate milk']},
- {c:'movies',q:'What is the name of the skyscraper in Die Hard?',a:['Nakatomi Plaza','Gennero Tower','Shinra Building','Takagi Centre']},
- {c:'movies',q:'Who plays Ebenezer Scrooge in The Muppet Christmas Carol?',a:['Michael Caine','Patrick Stewart','Bill Murray','Jim Carrey']},
- {c:'movies',q:'In Love Actually, which job does Hugh Grant’s character have?',a:['Prime Minister','Rock star','Writer','Schoolteacher']},
- {c:'movies',q:'In The Polar Express, what is the “first gift of Christmas”?',a:['A sleigh bell','A golden ticket','A snow globe','A toy train']},
- {c:'movies',q:'Which of these is NOT one of the three rules for looking after a Mogwai in Gremlins?',a:['Never let it sleep after sunrise','Keep it away from bright light','Don’t get it wet','Never feed it after midnight']},
- {c:'movies',q:'In It’s a Wonderful Life, what is the name of the angel who helps George Bailey?',a:['Clarence','Gabriel','Harold','Bernard']},
- {c:'tv',q:'At the end of the 2019 Gavin & Stacey Christmas special, who proposes to whom?',a:['Nessa proposes to Smithy','Smithy proposes to Nessa','Bryn proposes to Pam','Gavin proposes to Stacey']},
- {c:'tv',q:'Which Doctor made his full debut in the 2005 Doctor Who Christmas special “The Christmas Invasion”?',a:['David Tennant','Matt Smith','Peter Capaldi','Christopher Eccleston']},
- {c:'tv',q:'In Friends, what does Ross dress up as to teach Ben about Hanukkah?',a:['The Holiday Armadillo','The Hanukkah Penguin','A festive reindeer','The Dreidel Dragon']},
- {c:'tv',q:'In the very first full episode of The Simpsons, a Christmas special, which pet do the family get?',a:['Santa’s Little Helper','Snowball II','Pinchy the lobster','Stampy the elephant']},
- {c:'tv',q:'In the Only Fools and Horses Christmas special “Heroes and Villains”, Del and Rodney go to a party dressed as…',a:['Batman and Robin','Laurel and Hardy','Santa and an elf','Mario and Luigi']},
- {c:'tv',q:'Which Christmas animation features the song “Walking in the Air”?',a:['The Snowman','The Gruffalo','Father Christmas','Stick Man']},
- {c:'anime',q:'In Satoshi Kon’s Tokyo Godfathers, what do three homeless friends find on Christmas Eve?',a:['An abandoned baby','A winning lottery ticket','A lost dog','A bag of cash']},
- {c:'anime',q:'Which Pokémon carries food in its tail like a sack and is known for delivering presents?',a:['Delibird','Snorunt','Spheal','Cubchoo']},
- {c:'anime',q:'In Spirited Away, what happens to Chihiro’s parents?',a:['They are turned into pigs','They are turned to stone','They fall asleep for 100 years','They become dragons']},
- {c:'anime',q:'What is Naruto Uzumaki’s favourite food?',a:['Ramen','Sushi','Dumplings','Curry']},
- {c:'anime',q:'In Death Note, which fruit is the shinigami Ryuk obsessed with?',a:['Apples','Strawberries','Peaches','Grapes']},
- {c:'anime',q:'In Spy x Family, what secret power does Anya have?',a:['She can read minds','She can see the future','She can turn invisible','She can talk to animals']},
- {c:'games',q:'What is the name of Fortnite’s annual winter holiday event?',a:['Winterfest','Frostival','Snowdown','Yuletide Royale']},
- {c:'games',q:'In Animal Crossing: New Horizons, which reindeer runs Toy Day on 24 December?',a:['Jingle','Rudolph','Blitzen','Comet']},
- {c:'games',q:'In Minecraft Java Edition, what do chests turn into from 24 to 26 December?',a:['Christmas presents','Snowmen','Gingerbread houses','Stockings']},
- {c:'games',q:'In Stardew Valley, what happens at the Feast of the Winter Star?',a:['A secret gift exchange','An ice-fishing contest','A snowball fight','A sled race']},
- {c:'games',q:'Which of these is a snowy level in Super Mario 64?',a:['Cool, Cool Mountain','Lethal Lava Land','Shifting Sand Land','Tick Tock Clock']},
- {c:'games',q:'Which Mario Kart track is an icy, frozen course?',a:['Sherbet Land','Coconut Mall','Moo Moo Meadows','Dry Dry Desert']}
-];
-const AVATARS=['🎅','🤶','🧝','🦌','⛄','🐧','🐻‍❄️','🎄','🍪','🎁','⭐','🔔','🐱','🐶','🦊','🐼','🐸','🦄','🐙','🐲','👾','🎮','🍜','🥷','🍙','🦖','🐨','🐯'];
-const SHAPES=[
- '<svg class="shape" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 23 21H1z"/></svg>',
- '<svg class="shape" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 23 12 12 23 1 12z"/></svg>',
- '<svg class="shape" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/></svg>',
- '<svg class="shape" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>'
-];
-const SHAPE_NAMES=['Triangle','Diamond','Circle','Square'];
-const PREFIX='festive-frenzy-quiz-v1-';
-const MAXQ=1000;
-
-const $=s=>document.querySelector(s);
-const app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const ord=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
-const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const cleanName=s=>String(s||'').replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁯]/g,'').replace(/\s+/g,' ').trim().slice(0,16);
-const view=h=>{app.innerHTML=h};
-const libsMissing=()=>typeof Peer==='undefined';
-
-const params=new URLSearchParams(location.search);
-const joinParam=(params.get('join')||'').replace(/\D/g,'').slice(0,6);
-
-/* =================================== HOST =================================== */
-const H={peer:null,code:'',players:new Map(),qs:[],i:-1,phase:'setup',tick:null,dur:20,qStart:0,answers:new Map(),cats:new Set(Object.keys(CATS)),count:16,lastBoard:new Map(),auto:true,round:null,next:null,back:null};
-
-function hostSetup(){
-  H.phase='setup';
-  const counts={};BANK.forEach(q=>counts[q.c]=(counts[q.c]||0)+1);
-  view(`<div class="wrap"><div class="hero">
-   <div>
-    <h1>Festive<span>Frenzy</span></h1>
-    <p style="font-size:20px;max-width:34em">A live Christmas quiz on films, TV, anime and games. Put this screen on the projector, students scan the QR code, pick a nickname and avatar, and race to answer.</p>
-    <form id="joinForm" class="row" style="margin-top:22px;max-width:420px">
-      <label for="jc" class="mute" style="flex-basis:100%;font-weight:700">Joining as a player? Enter the game code</label>
-      <input id="jc" inputmode="numeric" maxlength="6" placeholder="6-digit code" style="flex:1">
-      <button class="ghost">Join</button>
-    </form>
-   </div>
-   <form class="panel" id="setup" style="display:grid;gap:18px">
-    <h2 style="font-size:30px">Host a game</h2>
-    <div class="cats">${Object.entries(CATS).map(([k,v])=>`<label class="cat"><input type="checkbox" name="cat" value="${k}" ${H.cats.has(k)?'checked':''}>${v.name} <span class="mute" style="margin-left:auto">${counts[k]}</span></label>`).join('')}</div>
-    <div class="row">
-     <label class="f">Questions<select id="count">${[8,12,16,20,26].map(n=>`<option ${n===H.count?'selected':''}>${n}</option>`).join('')}</select></label>
-     <label class="f">Time per question<select id="dur">${[10,15,20,30].map(n=>`<option value="${n}" ${n===H.dur?'selected':''}>${n} seconds</option>`).join('')}</select></label>
-    </div>
-    <label class="cat" style="background:transparent;padding:0"><input type="checkbox" id="auto" ${H.auto?'checked':''}>Show the leaderboard automatically after each question</label>
-    <p id="setupErr" class="err" hidden></p>
-    <button class="primary">Open the lobby</button>
-   </form>
-  </div></div>`);
-  $('#joinForm').onsubmit=e=>{e.preventDefault();const c=$('#jc').value.replace(/\D/g,'');if(c.length===6)location.search='?join='+c;};
-  $('#setup').onsubmit=e=>{
-    e.preventDefault();
-    H.cats=new Set([...document.querySelectorAll('input[name=cat]:checked')].map(i=>i.value));
-    H.count=+$('#count').value;H.dur=+$('#dur').value;H.auto=$('#auto').checked;
-    if(!H.cats.size){showSetupErr('Pick at least one category.');return}
-    if(libsMissing()){showSetupErr('The connection library didn’t load. Check your internet connection and refresh.');return}
-    buildQuestions();openLobby();
-  };
-}
-function showSetupErr(m){const e=$('#setupErr');e.textContent=m;e.hidden=false}
-
-function buildQuestions(){
-  // spread categories evenly: shuffle each pool, then interleave
-  const pools=[...H.cats].map(c=>shuffle(BANK.filter(q=>q.c===c)));
-  const out=[];let k=0;
-  while(out.length<H.count&&pools.some(p=>p.length)){const p=pools[k++%pools.length];if(p.length)out.push(p.pop())}
-  H.qs=out.map(q=>{const order=shuffle([0,1,2,3]);return{c:q.c,q:q.q,opts:order.map(i=>q.a[i]),correct:order.indexOf(0)}});
-}
-
-function openLobby(){
-  view(`<div class="wrap center"><h2 class="mega" style="font-size:56px">Opening the lobby…</h2><p class="mute">Connecting to the game server</p></div>`);
-  startPeer();
-  clearTimeout(H.openTimer);
-  H.openTimer=setTimeout(()=>{
-    if(H.phase!=='setup')return;
-    view(`<div class="wrap center"><h2 style="font-size:40px">Still can’t reach the game server</h2><p class="mute" style="max-width:36em">If you’re viewing this inside a preview window (such as the Claude app), outside connections are blocked there. Open the page from its web address in a normal browser instead. Otherwise your network may be blocking the connection, so try again or use a phone hotspot.</p><button class="primary" id="retry">Try again</button></div>`);
-    $('#retry').onclick=()=>{try{H.peer.destroy()}catch(e){}openLobby()};
-  },12000);
-}
-function startPeer(tries=0){
-  H.code=String(Math.floor(100000+Math.random()*900000));
-  const p=new Peer(PREFIX+H.code);H.peer=p;
-  p.on('open',()=>{H.phase='lobby';renderLobby()});
-  p.on('connection',c=>hostConn(c));
-  p.on('disconnected',()=>{try{p.reconnect()}catch(e){}});
-  p.on('error',e=>{
-    if(e.type==='unavailable-id'&&tries<5){p.destroy();startPeer(tries+1);return}
-    if(H.phase==='setup'||!H.code||e.type==='network'||e.type==='server-error'||e.type==='socket-error'){
-      if(H.phase==='lobby'||H.phase==='setup') view(`<div class="wrap center"><h2 style="font-size:40px">Couldn’t reach the game server</h2><p class="mute">${esc(e.type||'Network error')}. Your network may block peer-to-peer connections. Try another network or a phone hotspot.</p><button class="primary" id="retry">Try again</button></div>`);
-      const r=$('#retry');if(r)r.onclick=()=>{p.destroy();openLobby()};
-    }
-  });
-}
-const joinUrl=()=>location.origin+location.pathname+'?join='+H.code;
-
-function renderLobby(){
-  if(H.phase!=='lobby')return;
-  const list=[...H.players.values()];
-  let qr='';
-  try{const q=qrcode(0,'M');q.addData(joinUrl());q.make();qr=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){qr='<p style="color:#000">QR unavailable</p>'}
-  const local=location.protocol==='file:'||/^(localhost|127\.)/.test(location.hostname);
-  view(`<div class="wrap"><div class="lobby">
-   <div style="display:grid;gap:14px;align-content:start">
-    <div class="qr">${qr}</div>
-    <div><div class="mute" style="font-weight:800">Scan to join, or go to</div><div class="url">${esc(joinUrl().replace(/\?.*/,''))}</div><div class="mute" style="font-weight:800;margin-top:8px">and enter the code</div><div class="code">${H.code.slice(0,3)} ${H.code.slice(3)}</div></div>
-    ${local?'<p class="err">This page is running from your own computer, so phones can’t open the QR link. Host it online (e.g. GitHub Pages) for students to join.</p>':''}
-   </div>
-   <div style="display:flex;flex-direction:column;gap:16px">
-    <div class="bar"><h1 style="font-size:clamp(36px,5vw,60px);color:var(--gold)">Festive Frenzy</h1><div class="count">${list.length} <span class="mute" style="font-size:22px">player${list.length===1?'':'s'}</span></div></div>
-    <p class="mute" style="margin:0">${H.qs.length} questions · ${H.dur} seconds each · ${[...H.cats].map(c=>CATS[c].name).join(', ')}. Click a player to remove them.</p>
-    <div class="players" id="players" style="flex:1">${list.length?list.map(p=>`<button class="pl ${p.online?'':'off'}" data-pid="${esc(p.pid)}" title="Remove ${esc(p.name)}"><span class="av">${esc(p.avatar)}</span>${esc(p.name)}</button>`).join(''):'<p class="mute" style="font-size:22px">Waiting for players to join…</p>'}</div>
-    <div class="row" style="justify-content:flex-end"><button class="ghost" id="fs">Full screen</button><button class="ghost" id="back">Change settings</button><button class="primary" id="start" ${list.length?'':'disabled'}>Start the quiz</button></div>
-   </div></div></div>`);
-  document.querySelectorAll('#players [data-pid]').forEach(b=>b.onclick=()=>kick(b.dataset.pid));
-  $('#start').onclick=()=>{H.i=-1;nextQuestion()};
-  $('#back').onclick=()=>{bcast({t:'kicked',why:'The host closed the lobby.'});H.players.clear();try{H.peer.destroy()}catch(e){}hostSetup()};
-  $('#fs').onclick=fullscreen;
-}
-function fullscreen(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}
-
-function kick(pid){const p=H.players.get(pid);if(!p)return;send(p,{t:'kicked',why:'The host removed you from the game.'});setTimeout(()=>{try{p.conn.close()}catch(e){}},300);H.players.delete(pid);renderLobby()}
-function send(p,m){if(p&&p.conn&&p.conn.open){try{p.conn.send(m)}catch(e){}}}
-function bcast(m){H.players.forEach(p=>send(p,typeof m==='function'?m(p):m))}
-
-function hostConn(c){
-  c.on('data',d=>hostMsg(c,d));
-  c.on('close',()=>{for(const p of H.players.values())if(p.conn===c){p.online=false;if(H.phase==='lobby')renderLobby();else updateAnswered()}});
-}
-function hostMsg(c,d){
-  if(!d||typeof d!=='object')return;
-  if(d.t==='hello'){
-    const pid=String(d.pid||'').slice(0,40);const name=cleanName(d.name);const avatar=AVATARS.includes(d.avatar)?d.avatar:'🎅';
-    if(!pid||!name){c.send({t:'error',why:'Please choose a nickname.'});return}
-    for(const p of H.players.values())if(p.pid!==pid&&p.name.toLowerCase()===name.toLowerCase()){c.send({t:'nametaken'});return}
-    let p=H.players.get(pid);
-    if(!p){if(H.players.size>=200){c.send({t:'error',why:'This game is full.'});return}p={pid,name,avatar,score:0,streak:0,best:0,right:0,wrong:0,last:null};H.players.set(pid,p)}
-    else{p.name=name;p.avatar=avatar;if(p.conn&&p.conn!==c){try{p.conn.close()}catch(e){}}}
-    p.conn=c;p.online=true;
-    c.send({t:'welcome',name,avatar});
-    sendState(p);
-    if(H.phase==='lobby')renderLobby();else updateAnswered();
-    return;
-  }
-  if(d.t==='answer'){
-    let p=null;for(const x of H.players.values())if(x.conn===c)p=x;
-    if(!p||H.phase!=='question'||d.i!==H.i||H.answers.has(p.pid))return;
-    const ch=d.choice;if(!Number.isInteger(ch)||ch<0||ch>3)return;
-    H.answers.set(p.pid,{choice:ch,ms:Date.now()-H.qStart});
-    send(p,{t:'locked'});
-    updateAnswered();
-    const online=[...H.players.values()].filter(x=>x.online);
-    if(online.length&&online.every(x=>H.answers.has(x.pid)))endQuestion();
-  }
-}
-function qPayload(){const q=H.qs[H.i];return{t:'question',i:H.i,total:H.qs.length,cat:CATS[q.c].name,q:q.q,opts:q.opts,ms:Math.max(0,H.qStart+H.dur*1000-Date.now()),dur:H.dur*1000}}
-function sendState(p){
-  if(H.phase==='lobby')send(p,{t:'lobby'});
-  else if(H.phase==='ready')send(p,{t:'ready',i:H.i,total:H.qs.length,cat:CATS[H.qs[H.i].c].name});
-  else if(H.phase==='question'){send(p,qPayload());if(H.answers.has(p.pid))send(p,{t:'locked'})}
-  else if(H.phase==='reveal'||H.phase==='board')send(p,resultFor(p));
-  else if(H.phase==='end')send(p,endFor(p));
-}
-function ranked(){return[...H.players.values()].sort((a,b)=>b.score-a.score)}
-function rankOf(p){const r=ranked();return r.findIndex(x=>x.score===p.score)+1}
-function resultFor(p){const q=H.qs[H.i];const l=p.last||{correct:false,pts:0,answered:false};return{t:'result',correct:l.correct,answered:l.answered,pts:l.pts,score:p.score,streak:p.streak,rank:rankOf(p),of:H.players.size,answer:q.opts[q.correct],shape:q.correct}}
-function endFor(p){return{t:'end',rank:rankOf(p),of:H.players.size,score:p.score}}
-
-function nextQuestion(){
-  H.i++;
-  if(H.i>=H.qs.length){endGame();return}
-  H.phase='ready';
-  const q=H.qs[H.i];
-  bcast({t:'ready',i:H.i,total:H.qs.length,cat:CATS[q.c].name});
-  view(`<div class="wrap center"><span class="chip">${esc(CATS[q.c].name)}</span><h2 class="mega">Question ${H.i+1}</h2><p class="mute" style="font-size:22px">of ${H.qs.length} · get ready…</p></div>`);
-  setTimeout(()=>{if(H.phase==='ready')askQuestion()},2600);
-}
-function askQuestion(){
-  H.phase='question';H.answers=new Map();H.qStart=Date.now();H.seenBoard=false;
-  H.lastBoard=new Map(ranked().map((p,i)=>[p.pid,i]));
-  const q=H.qs[H.i];
-  bcast(qPayload());
-  view(`<div class="wrap">
-   <div class="bar"><span class="chip">${H.i+1} / ${H.qs.length} · ${esc(CATS[q.c].name)}</span><button class="ghost" id="skip">Skip timer</button></div>
-   <h2 class="qtext">${esc(q.q)}</h2>
-   <div class="bar" style="justify-content:space-around"><div class="timer" id="timer"><b id="secs">${H.dur}</b></div><div style="text-align:center"><div class="count" id="answered">0</div><div class="mute" style="font-weight:800">answers</div></div></div>
-   <div class="answers">${q.opts.map((o,i)=>`<div class="ans a${i}">${SHAPES[i]}<span>${esc(o)}</span></div>`).join('')}</div>
-  </div>`);
-  $('#skip').onclick=endQuestion;
-  updateAnswered();
-  clearInterval(H.tick);
-  H.tick=setInterval(()=>{
-    const left=H.qStart+H.dur*1000-Date.now();
-    const s=$('#secs'),t=$('#timer');
-    if(s)s.textContent=Math.max(0,Math.ceil(left/1000));
-    if(t)t.style.setProperty('--p',Math.max(0,left/(H.dur*10))+'%');
-    if(left<=0)endQuestion();
-  },100);
-}
-function updateAnswered(){const a=$('#answered');if(a&&H.phase==='question'){const on=[...H.players.values()].filter(p=>p.online).length;a.textContent=H.answers.size+' / '+on}}
-
-function endQuestion(){
-  if(H.phase!=='question')return;
-  clearInterval(H.tick);H.phase='reveal';
-  const q=H.qs[H.i];const tally=[0,0,0,0];const T=H.dur*1000;
-  let fastest=null,right=0;
-  H.players.forEach(p=>{
-    const a=H.answers.get(p.pid);
-    if(a)tally[a.choice]++;
-    const correct=!!a&&a.choice===q.correct;
-    let pts=0;
-    if(correct){
-      p.streak++;p.right=(p.right||0)+1;right++;
-      pts=Math.round(MAXQ*(1-Math.min(a.ms,T)/T/2))+Math.min(p.streak-1,5)*100;
-      if(!fastest||a.ms<fastest.ms)fastest={p,ms:a.ms};
-    }else{p.streak=0;p.wrong=(p.wrong||0)+1}
-    p.best=Math.max(p.best||0,p.streak);
-    p.score+=pts;p.last={correct,pts,answered:!!a};
-  });
-  H.round={tally,fastest,right,total:H.players.size};
-  bcast(p=>resultFor(p));
-  renderReveal();
-}
-function renderReveal(){
-  H.phase='reveal';
-  const q=H.qs[H.i];const {tally}=H.round;const max=Math.max(1,...tally);
-  view(`<div class="wrap">
-   <div class="bar"><span class="chip">${H.i+1} / ${H.qs.length} · ${esc(CATS[q.c].name)}</span><button class="primary" id="next">Leaderboard ▶</button></div>
-   <h2 class="qtext">${esc(q.q)}</h2>
-   <div style="display:flex;justify-content:center;gap:24px;align-items:flex-end;height:170px">${tally.map((n,i)=>`<div style="display:grid;justify-items:center;gap:6px;width:90px"><b style="font-size:24px">${n}</b><div class="a${i}" style="width:100%;border-radius:10px 10px 0 0;height:${Math.round(n/max*120)+6}px;opacity:${i===q.correct?1:.4}"></div><span style="opacity:${i===q.correct?1:.5}">${SHAPES[i]}</span></div>`).join('')}</div>
-   <div class="answers">${q.opts.map((o,i)=>`<div class="ans a${i} ${i===q.correct?'win':'dim'}">${SHAPES[i]}<span>${esc(o)}</span>${i===q.correct?'<span class="n">✓</span>':''}</div>`).join('')}</div>
-   ${H.auto?'<div class="autobar"><i></i></div>':''}
-  </div>`);
-  H.next=showBoard;H.back=null;
-  $('#next').onclick=showBoard;$('#next').focus();
-  clearTimeout(H.autoT);
-  if(H.auto&&!H.seenBoard)H.autoT=setTimeout(()=>{if(H.phase==='reveal')showBoard()},AUTO_MS);
-}
-const AUTO_MS=5000;
-function hl(icon,title,people,detail){
-  if(!people.length)return'';
-  return`<div class="hl"><div class="hi">${icon}</div><div><div class="ht">${title}</div>${people.map(([p,d])=>`<div class="hp"><span class="av">${esc(p.avatar)}</span><span class="nm">${esc(p.name)}</span><b>${esc(d)}</b></div>`).join('')}${detail?`<div class="mute" style="font-size:14px">${detail}</div>`:''}</div></div>`;
-}
-function highlights(final){
-  const all=[...H.players.values()];const out=[];
-  const fire=all.filter(p=>p.streak>=2).sort((a,b)=>b.streak-a.streak).slice(0,3);
-  if(final){
-    const best=all.filter(p=>(p.best||0)>=2).sort((a,b)=>b.best-a.best).slice(0,2);
-    out.push(hl('🔥','Longest streak',best.map(p=>[p,p.best+' in a row'])));
-    const most=all.filter(p=>p.right).sort((a,b)=>b.right-a.right).slice(0,2);
-    out.push(hl('🎯','Most correct',most.map(p=>[p,p.right+' / '+H.qs.length])));
-  }else{
-    out.push(hl('🔥','On fire',fire.map(p=>[p,p.streak+' in a row'])));
-    const f=H.round&&H.round.fastest;
-    if(f)out.push(hl('⚡','Fastest finger',[[f.p,(f.ms/1000).toFixed(1)+'s']]));
-    const r=ranked();const climbs=r.map((p,i)=>[p,(H.lastBoard.get(p.pid)??i)-i]).filter(([,d])=>d>0).sort((a,b)=>b[1]-a[1]).slice(0,1);
-    out.push(hl('🚀','Biggest climber',climbs.map(([p,d])=>[p,'▲ '+d+(d===1?' place':' places')])));
-  }
-  const maxW=Math.max(0,...all.map(p=>p.wrong||0));
-  if(maxW>0){const snow=all.filter(p=>(p.wrong||0)===maxW).slice(0,3);out.push(hl('❄️','Snowed under',snow.map(p=>[p,maxW+' missed']),final?'Most answers missed — thanks for sticking with it!':'Most answers missed — there’s still time for a comeback!'))}
-  return out.join('');
-}
-function confetti(){
-  const cols=['#f2c14e','#d62839','#ffffff','#2a9d3f','#1d6fd6'];
-  return`<div class="confetti" aria-hidden="true">${Array.from({length:60},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${(Math.random()*.8).toFixed(2)}s;animation-duration:${(2.2+Math.random()*1.6).toFixed(2)}s;transform:rotate(${Math.round(Math.random()*360)}deg)"></i>`).join('')}</div>`;
-}
-function boardRows(list,from){
-  return list.map((p,k)=>{const i=from+k;const before=H.lastBoard.get(p.pid);const d=before!==undefined?before-i:0;
-    const move=d>0?`<small class="up">▲ ${d}</small>`:'';
-    return`<div class="brow ${i===0?'lead':''}" style="animation-delay:${k*90}ms"><span class="r">${i+1}</span><span class="av">${esc(p.avatar)}</span><span class="nm">${esc(p.name)}${p.streak>=2?`<small>🔥 ${p.streak}</small>`:''}${move}</span><span>${p.score.toLocaleString('en-GB')}</span></div>`}).join('');
-}
-function showBoard(){
-  clearTimeout(H.autoT);H.seenBoard=true;
-  H.phase='board';
-  const r=ranked();const last=H.i===H.qs.length-1;const R=H.round||{right:0,total:0};
-  const pct=R.total?Math.round(R.right/R.total*100):0;
-  view(`<div class="wrap">${confetti()}
-   <div class="bar"><div><div class="mute" style="font-weight:800">After question ${H.i+1} of ${H.qs.length} · ${pct}% got it right</div><h2 style="font-size:clamp(36px,5vw,60px);color:var(--gold)">Leaderboard</h2></div>
-    <div class="row"><button class="ghost" id="back">◀ Answer</button>${r.length>5?'<button class="ghost" id="all">Everyone</button>':''}<button class="primary" id="next">${last?'Final results 🏆':'Next question ▶'}</button></div></div>
-   <div class="boardgrid">
-    <div class="board" id="rows">${boardRows(r.slice(0,5),0)||'<p class="mute">No players yet.</p>'}${r.length>5?`<p class="mute" style="text-align:center;margin:4px">…and ${r.length-5} more</p>`:''}</div>
-    <div class="hls">${highlights(false)||'<p class="mute">Highlights will appear as the game goes on.</p>'}</div>
-   </div>
-  </div>`);
-  H.next=nextQuestion;H.back=renderReveal;
-  $('#next').onclick=nextQuestion;$('#back').onclick=renderReveal;
-  const all=$('#all');if(all)all.onclick=()=>{$('#rows').innerHTML=boardRows(r,0);$('#rows').classList.add('long');all.remove()};
-  $('#next').focus();
-}
-function endGame(){
-  H.phase='end';clearInterval(H.tick);clearTimeout(H.autoT);
-  bcast(p=>endFor(p));
-  H.next=null;H.back=null;
-  const r=ranked();const pod=[r[1],r[0],r[2]];const h=[150,220,110];const place=[2,1,3];const col=['#b8c2cc','#f2c14e','#d08a4a'];
-  view(`<div class="wrap">${confetti()}
-   <div class="bar"><h2 style="font-size:clamp(40px,6vw,72px);color:var(--gold)">Merry Christmas!</h2><div class="row"><button class="ghost" id="full">Full leaderboard</button><button class="ghost" id="csv">Download results</button><button class="ghost" id="again">Play again</button><button class="ghost" id="new">New game</button></div></div>
-   <div class="podium" style="flex:1">${pod.map((p,i)=>p?`<div class="pod"><span class="av">${esc(p.avatar)}</span><span class="nm">${esc(p.name)}</span><span style="font-weight:800">${p.score.toLocaleString('en-GB')}</span><div class="step" style="height:${h[i]}px;background:${col[i]};color:#2b1d00;animation-delay:${[.6,1.2,0][i]}s">${place[i]}</div></div>`:'<div></div>').join('')}</div>
-   <div class="hls row3">${highlights(true)}</div>
-   <div id="fullwrap" hidden><div class="board long">${boardRows(r,0)}</div></div>
-  </div>`);
-  $('#full').onclick=()=>{const w=$('#fullwrap');w.hidden=!w.hidden;$('#full').textContent=w.hidden?'Full leaderboard':'Hide leaderboard';if(!w.hidden)w.scrollIntoView({behavior:'smooth'})};
-  $('#again').onclick=()=>{H.players.forEach(p=>{p.score=0;p.streak=0;p.best=0;p.right=0;p.wrong=0;p.last=null});buildQuestions();H.phase='lobby';bcast({t:'lobby'});renderLobby()};
-  $('#new').onclick=()=>{bcast({t:'kicked',why:'Thanks for playing! The host has started a new game — scan the new QR code to join.'});H.players.clear();try{H.peer.destroy()}catch(e){}hostSetup()};
-  $('#csv').onclick=()=>{
-    const rows=[['Position','Nickname','Score','Correct','Missed','Best streak']].concat(ranked().map((p,i)=>[i+1,p.name,p.score,p.right||0,p.wrong||0,p.best||0]));
-    const csv=rows.map(r=>r.map(v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'}).join(',')).join('\r\n');
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='festive-frenzy-results.csv';document.body.appendChild(a);a.click();a.remove();
-  };
-}
-document.addEventListener('keydown',e=>{
-  if(joinParam||e.target.closest('input,select,textarea'))return;
-  if(e.key==='f'&&H.phase!=='setup')fullscreen();
-  if((e.key==='ArrowRight'||e.key==='PageDown')&&H.next&&(H.phase==='reveal'||H.phase==='board')){e.preventDefault();H.next()}
-  if((e.key==='ArrowLeft'||e.key==='PageUp')&&H.back&&H.phase==='board'){e.preventDefault();H.back()}
-});
-
-/* =================================== PLAYER =================================== */
-const P={peer:null,conn:null,pid:'',name:'',avatar:'',code:joinParam,tick:null,retry:0,done:false,joined:false};
-{let id=null;try{id=sessionStorage.getItem('ffq-pid')}catch(e){}
- P.pid=id||('p'+Math.random().toString(36).slice(2,12));try{sessionStorage.setItem('ffq-pid',P.pid)}catch(e){}}
-
-function playerJoinForm(err){
-  P.name=P.name||store.get('ffq-name')||'';P.avatar=P.avatar||store.get('ffq-av')||AVATARS[Math.floor(Math.random()*AVATARS.length)];
-  view(`<div class="phone">
-   <h1 style="font-size:40px;color:var(--gold)">Festive Frenzy</h1>
-   <p class="mute" style="margin:0">Game ${P.code.slice(0,3)} ${P.code.slice(3)}</p>
-   <form id="jf" style="display:grid;gap:16px">
-    <label class="f" for="nick">Your nickname<input id="nick" maxlength="16" autocomplete="off" autocapitalize="words" value="${esc(P.name)}" placeholder="e.g. Rudolph99"></label>
-    <div class="f" style="display:grid;gap:6px"><span>Pick an avatar</span><div class="avs" id="avs">${AVATARS.map(a=>`<button type="button" aria-pressed="${a===P.avatar}" aria-label="Avatar ${a}">${a}</button>`).join('')}</div></div>
-    <p class="err" id="jerr" ${err?'':'hidden'}>${esc(err||'')}</p>
-    <button class="primary" id="go">Join the game</button>
-   </form></div>`);
-  document.querySelectorAll('#avs button').forEach(b=>b.onclick=()=>{P.avatar=b.textContent;document.querySelectorAll('#avs button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-  $('#jf').onsubmit=e=>{
-    e.preventDefault();
-    const n=cleanName($('#nick').value);
-    if(n.length<2){const j=$('#jerr');j.textContent='Nicknames need at least 2 characters.';j.hidden=false;return}
-    P.name=n;store.set('ffq-name',n);store.set('ffq-av',P.avatar);
-    if(libsMissing()){const j=$('#jerr');j.textContent='Couldn’t load the game. Check your connection and refresh.';j.hidden=false;return}
-    $('#go').disabled=true;$('#go').textContent='Joining…';
-    connect();
-  };
-}
-function header(){return`<div class="me"><span style="display:flex;align-items:center;gap:8px"><span class="av">${esc(P.avatar)}</span>${esc(P.name)}</span><span class="mute" id="pscore"></span></div>`}
-function pview(body){clearInterval(P.tick);view(`<div class="phone">${header()}${body}</div>`)}
-
-function connect(){
-  if(P.peer){try{P.peer.destroy()}catch(e){}}
-  const peer=new Peer();P.peer=peer;
-  peer.on('open',()=>{
-    const c=peer.connect(PREFIX+P.code,{reliable:true});P.conn=c;
-    c.on('open',()=>{P.retry=0;c.send({t:'hello',pid:P.pid,name:P.name,avatar:P.avatar})});
-    c.on('data',playerMsg);
-    c.on('close',()=>{if(!P.done)lost()});
-  });
-  peer.on('error',e=>{
-    if(e.type==='peer-unavailable'){
-      if(P.joined)lost();
-      else{P.done=true;playerJoinForm('Can’t find game '+P.code+'. Check the code on the big screen, or the game may not have started yet.');P.done=false}
-    }else if(!P.done)lost();
-  });
-}
-function lost(){
-  if(P.done)return;
-  if(!P.joined){playerJoinForm('Couldn’t connect. Check your Wi-Fi and try again.');return}
-  pview(`<div class="full" style="background:#0004"><h2 style="font-size:32px">Reconnecting…</h2><p class="mute">Hang on, getting you back into the game.</p></div>`);
-  clearTimeout(P.rt);P.rt=setTimeout(()=>{P.retry++;connect()},Math.min(1500*(P.retry+1),8000));
-}
-function playerMsg(d){
-  if(!d||typeof d!=='object')return;
-  switch(d.t){
-   case 'welcome':P.joined=true;P.name=cleanName(d.name);break;
-   case 'nametaken':playerJoinForm('Someone already has that nickname. Try another one.');try{P.peer.destroy()}catch(e){}break;
-   case 'error':P.done=true;playerJoinForm(String(d.why||'Something went wrong.'));P.done=false;break;
-   case 'lobby':pview(`<div class="full" style="background:#0004"><div style="font-size:90px;line-height:1">${esc(P.avatar)}</div><h2 style="font-size:34px">You’re in!</h2><p class="mute" style="font-size:18px">Look for your name on the big screen. The quiz will start soon.</p></div>`);break;
-   case 'ready':pview(`<div class="full" style="background:#0004"><span class="chip">${esc(d.cat)}</span><h2 style="font-size:46px;color:var(--gold)">Question ${(+d.i)+1}</h2><p class="mute">of ${+d.total} · get ready…</p></div>`);break;
-   case 'question':{
-     const end=Date.now()+(+d.ms||0);const dur=+d.dur||20000;const i=d.i;
-     pview(`<div class="tbar"><i id="tb"></i></div>
-      <div class="mute" style="font-weight:800">${(+i)+1} / ${+d.total} · ${esc(d.cat)}</div>
-      <div class="pq">${esc(d.q)}</div>
-      <div class="pbtns">${(d.opts||[]).slice(0,4).map((o,k)=>`<button class="a${k}" data-k="${k}" aria-label="${SHAPE_NAMES[k]}: ${esc(o)}">${SHAPES[k]}<span>${esc(o)}</span></button>`).join('')}</div>`);
-     document.querySelectorAll('.pbtns button').forEach(b=>b.onclick=()=>{
-       if(P.conn&&P.conn.open)P.conn.send({t:'answer',i,choice:+b.dataset.k});
-       document.querySelectorAll('.pbtns button').forEach(x=>{x.disabled=true;if(x!==b)x.style.opacity=.25});
-     });
-     P.tick=setInterval(()=>{const t=$('#tb');const left=end-Date.now();if(t)t.style.width=Math.max(0,left/dur*100)+'%';if(left<=0)clearInterval(P.tick)},100);
-     break}
-   case 'locked':pview(`<div class="full" style="background:#0004"><div style="font-size:70px">🤞</div><h2 style="font-size:34px">Answer locked in</h2><p class="mute">Fingers crossed… keep an eye on the big screen.</p></div>`);break;
-   case 'result':{
-     const ok=!!d.correct;
-     const title=ok?'Correct!':(d.answered?'Not quite':'Time’s up!');
-     pview(`<div class="full ${ok?'good':'bad'}">
-       <div style="font-size:80px;line-height:1">${ok?'🎉':'❄️'}</div>
-       <h2 style="font-size:46px">${title}</h2>
-       ${ok?`<div class="big" style="font-size:40px">+${(+d.pts).toLocaleString('en-GB')}</div>${d.streak>=2?`<div style="font-weight:800">🔥 Answer streak: ${+d.streak}</div>`:''}`:`<div>The answer was <b>${esc(d.answer)}</b></div>`}
-       <div style="background:#0003;border-radius:14px;padding:12px 18px;font-weight:800">You’re ${ord(+d.rank)} of ${+d.of} · ${(+d.score).toLocaleString('en-GB')} points</div>
-     </div>`);break}
-   case 'end':{
-     const r=+d.rank;const medal=['🥇','🥈','🥉'][r-1]||'🎄';
-     pview(`<div class="full" style="background:#0004"><div style="font-size:96px;line-height:1">${medal}</div><h2 style="font-size:44px;color:var(--gold)">You came ${ord(r)}!</h2><p style="font-size:20px;font-weight:800">${(+d.score).toLocaleString('en-GB')} points · ${+d.of} players</p><p class="mute">Thanks for playing — Merry Christmas!</p></div>`);break}
-   case 'kicked':P.done=true;try{P.peer.destroy()}catch(e){}view(`<div class="phone"><div class="full" style="background:#0004"><h2 style="font-size:32px">Game over</h2><p class="mute">${esc(d.why||'You have left the game.')}</p></div></div>`);break;
-  }
-}
-
-/* ---------- boot ---------- */
-if(joinParam.length===6)playerJoinForm();else hostSetup();
+const list=document.getElementById('list');
+fetch('quizzes/index.json',{cache:'no-store'}).then(r=>r.json()).then(qs=>{
+  list.innerHTML=qs.filter(q=>/^[a-z0-9-]+$/.test(q.id)).map(q=>`<article class="card">
+    <div class="em" aria-hidden="true">${esc(q.emoji||'❓')}</div>
+    <h2>${esc(q.title)}</h2>
+    <p class="mute" style="margin:0">${esc(q.description||'')}</p>
+    <div class="chips"><span>${+q.questions||0} questions</span>${(q.categories||[]).map(c=>`<span>${esc(c)}</span>`).join('')}</div>
+    <a class="btn" href="play.html?quiz=${q.id}">Host this quiz</a>
+  </article>`).join('')||'<p class="mute">No quizzes yet.</p>';
+}).catch(()=>{list.innerHTML='<p class="mute">Couldn’t load the quiz list. Open this page from its web address rather than a preview.</p>'});
+document.getElementById('jf').onsubmit=e=>{
+  e.preventDefault();
+  const c=document.getElementById('code').value.replace(/\D/g,'');
+  if(c.length===6)location.href='play.html?join='+c;else document.getElementById('jerr').hidden=false;
+};
 }
 </script>
 </body>

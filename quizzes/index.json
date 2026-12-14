@@ -1,0 +1,15 @@
+[
+ {
+  "id": "geek-festive-frenzy",
+  "title": "Geek Festive Frenzy",
+  "emoji": "🎄",
+  "description": "Christmas films, TV shows, anime and video games.",
+  "questions": 26,
+  "categories": [
+   "Christmas films",
+   "TV shows",
+   "Anime",
+   "Video games"
+  ]
+ }
+]

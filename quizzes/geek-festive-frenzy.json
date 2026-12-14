@@ -1,13 +1,14 @@
 {
  "title": "Geek Festive Frenzy",
  "emoji": "🎄",
- "description": "A live Christmas quiz on films, TV, anime and games. Put this screen on the projector, students scan the QR code, pick a nickname and avatar, and race to answer.",
+ "description": "A live, geeky Christmas quiz on sci-fi and superhero films, cult TV, anime and video games. Put this screen on the projector, students scan the QR code, pick a nickname and avatar, and race to answer.",
+ "defaultCount": 30,
  "categories": {
   "movies": {
-   "name": "Christmas films"
+   "name": "Geek films"
   },
   "tv": {
-   "name": "TV shows"
+   "name": "Sci-fi & geek TV"
   },
   "anime": {
    "name": "Anime"
@@ -19,62 +20,12 @@
  "questions": [
   {
    "c": "movies",
-   "q": "In Home Alone, where are the McCallisters flying when they leave Kevin behind?",
-   "a": [
-    "Paris",
-    "New York",
-    "Florida",
-    "London"
-   ]
-  },
-  {
-   "c": "movies",
-   "q": "In Elf, what does Buddy pour all over his spaghetti?",
-   "a": [
-    "Maple syrup",
-    "Gravy",
-    "Custard",
-    "Chocolate milk"
-   ]
-  },
-  {
-   "c": "movies",
    "q": "What is the name of the skyscraper in Die Hard?",
    "a": [
     "Nakatomi Plaza",
     "Gennero Tower",
     "Shinra Building",
     "Takagi Centre"
-   ]
-  },
-  {
-   "c": "movies",
-   "q": "Who plays Ebenezer Scrooge in The Muppet Christmas Carol?",
-   "a": [
-    "Michael Caine",
-    "Patrick Stewart",
-    "Bill Murray",
-    "Jim Carrey"
-   ]
-  },
-  {
-   "c": "movies",
-   "q": "In Love Actually, which job does Hugh Grant’s character have?",
-   "a": [
-    "Prime Minister",
-    "Rock star",
-    "Writer",
-    "Schoolteacher"
-   ]
-  },
-  {
-   "c": "movies",
-   "q": "In The Polar Express, what is the “first gift of Christmas”?",
-   "a": [
-    "A sleigh bell",
-    "A golden ticket",
-    "A snow globe",
-    "A toy train"
    ]
   },
   {
@@ -89,22 +40,52 @@
   },
   {
    "c": "movies",
-   "q": "In It’s a Wonderful Life, what is the name of the angel who helps George Bailey?",
+   "q": "In The Nightmare Before Christmas, Jack Skellington is the Pumpkin King of which town?",
    "a": [
-    "Clarence",
-    "Gabriel",
-    "Harold",
-    "Bernard"
+    "Halloween Town",
+    "Christmas Town",
+    "Spooky Hollow",
+    "Skeleton Springs"
    ]
   },
   {
-   "c": "tv",
-   "q": "At the end of the 2019 Gavin & Stacey Christmas special, who proposes to whom?",
+   "c": "movies",
+   "q": "Batman Returns is set at Christmas. Who plays the Penguin?",
    "a": [
-    "Nessa proposes to Smithy",
-    "Smithy proposes to Nessa",
-    "Bryn proposes to Pam",
-    "Gavin proposes to Stacey"
+    "Danny DeVito",
+    "Jack Nicholson",
+    "Jim Carrey",
+    "Tommy Lee Jones"
+   ]
+  },
+  {
+   "c": "movies",
+   "q": "Which Marvel film is set at Christmas and sees Tony Stark take on the Mandarin?",
+   "a": [
+    "Iron Man 3",
+    "Iron Man 2",
+    "Avengers: Age of Ultron",
+    "Spider-Man: Homecoming"
+   ]
+  },
+  {
+   "c": "movies",
+   "q": "In The Empire Strikes Back, the Rebels hide out on which frozen planet?",
+   "a": [
+    "Hoth",
+    "Tatooine",
+    "Endor",
+    "Dagobah"
+   ]
+  },
+  {
+   "c": "movies",
+   "q": "In Harry Potter and the Goblet of Fire, what is the Christmas dance called?",
+   "a": [
+    "The Yule Ball",
+    "The Winter Waltz",
+    "The Frost Formal",
+    "The Snowflake Ball"
    ]
   },
   {
@@ -119,12 +100,52 @@
   },
   {
    "c": "tv",
-   "q": "In Friends, what does Ross dress up as to teach Ben about Hanukkah?",
+   "q": "In Doctor Who, what does TARDIS stand for?",
    "a": [
-    "The Holiday Armadillo",
-    "The Hanukkah Penguin",
-    "A festive reindeer",
-    "The Dreidel Dragon"
+    "Time And Relative Dimension In Space",
+    "Time And Reality Displacement In Space",
+    "Temporal And Relative Drive In Space",
+    "Time Accelerating Rocket Drive In Space"
+   ]
+  },
+  {
+   "c": "tv",
+   "q": "In Stranger Things, what does Joyce use to talk to Will from the Upside Down?",
+   "a": [
+    "Christmas lights",
+    "A walkie-talkie",
+    "A Ouija board",
+    "A radio"
+   ]
+  },
+  {
+   "c": "tv",
+   "q": "In The Big Bang Theory, Sheldon’s version of the game is “Rock, Paper, Scissors, Lizard…” what?",
+   "a": [
+    "Spock",
+    "Yoda",
+    "Kirk",
+    "Gandalf"
+   ]
+  },
+  {
+   "c": "tv",
+   "q": "In The Mandalorian, what is the real name of “The Child”?",
+   "a": [
+    "Grogu",
+    "Yaddle",
+    "Minch",
+    "Bodo"
+   ]
+  },
+  {
+   "c": "tv",
+   "q": "In Game of Thrones, what is the name of Jon Snow’s direwolf?",
+   "a": [
+    "Ghost",
+    "Grey Wind",
+    "Summer",
+    "Nymeria"
    ]
   },
   {
@@ -135,26 +156,6 @@
     "Snowball II",
     "Pinchy the lobster",
     "Stampy the elephant"
-   ]
-  },
-  {
-   "c": "tv",
-   "q": "In the Only Fools and Horses Christmas special “Heroes and Villains”, Del and Rodney go to a party dressed as…",
-   "a": [
-    "Batman and Robin",
-    "Laurel and Hardy",
-    "Santa and an elf",
-    "Mario and Luigi"
-   ]
-  },
-  {
-   "c": "tv",
-   "q": "Which Christmas animation features the song “Walking in the Air”?",
-   "a": [
-    "The Snowman",
-    "The Gruffalo",
-    "Father Christmas",
-    "Stick Man"
    ]
   },
   {
@@ -218,6 +219,26 @@
    ]
   },
   {
+   "c": "anime",
+   "q": "In One Piece, what is Monkey D. Luffy’s dream?",
+   "a": [
+    "To become King of the Pirates",
+    "To find the All Blue",
+    "To become the world’s greatest swordsman",
+    "To draw a map of the world"
+   ]
+  },
+  {
+   "c": "anime",
+   "q": "How many Dragon Balls must be gathered to summon the dragon Shenron?",
+   "a": [
+    "Seven",
+    "Five",
+    "Nine",
+    "Twelve"
+   ]
+  },
+  {
    "c": "games",
    "q": "What is the name of Fortnite’s annual winter holiday event?",
    "a": [
@@ -275,6 +296,26 @@
     "Coconut Mall",
     "Moo Moo Meadows",
     "Dry Dry Desert"
+   ]
+  },
+  {
+   "c": "games",
+   "q": "What is the name of the hero you play as in The Legend of Zelda series?",
+   "a": [
+    "Link",
+    "Zelda",
+    "Ganon",
+    "Epona"
+   ]
+  },
+  {
+   "c": "games",
+   "q": "How many squares make up each falling piece in Tetris?",
+   "a": [
+    "Four",
+    "Three",
+    "Five",
+    "Six"
    ]
   }
  ]

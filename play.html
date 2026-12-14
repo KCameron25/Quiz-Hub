@@ -553,7 +553,7 @@ else{
   else fetch('quizzes/'+id+'.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
     QUIZ=id;TITLE=String(d.title||'Live quiz');DESC=String(d.description||'');CATS=d.categories||{};
     BANK=(d.questions||[]).filter(q=>q&&CATS[q.c]&&typeof q.q==='string'&&Array.isArray(q.a)&&q.a.length===4);
-    H.cats=new Set(Object.keys(CATS));H.count=Math.min(16,BANK.length);
+    H.cats=new Set(Object.keys(CATS));H.count=Math.min(+d.defaultCount||16,BANK.length);
     document.title=TITLE;hostSetup();
   }).catch(()=>view(`<div class="wrap center"><h2 style="font-size:40px">Quiz not found</h2><p class="mute">Couldn’t load that quiz.</p><a class="primary" href="index.html" style="padding:12px 22px;border-radius:14px;text-decoration:none">Back to all quizzes</a></div>`));
 }

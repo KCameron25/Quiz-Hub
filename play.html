@@ -57,6 +57,9 @@ select{font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;backgrou
 .qa{display:block;font-size:14px;color:#8fe3a3;margin-top:2px}
 button.sm{min-height:40px;padding:6px 14px;font-size:14px}
 [hidden]{display:none!important}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#0003;border-radius:14px;padding:10px 12px}
+.pick input{width:84px;font-size:18px;padding:8px 10px;text-align:center}
+.pick button{background:var(--gold);color:#2b1d00}
 label.f{display:grid;gap:6px;font-weight:700}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -205,12 +208,15 @@ function hostSetup(){
      <div class="cats" id="cats"></div>
      <div class="row">
       <label class="f">Questions<select id="count"></select></label>
+      <label class="f">Question order<select id="order"><option value="shuffle" ${H.order!=='listed'?'selected':''}>Shuffled</option><option value="listed" ${H.order==='listed'?'selected':''}>In list order</option></select></label>
       <label class="f">Time per question<select id="dur">${[10,15,20,30].map(n=>`<option value="${n}" ${n===H.dur?'selected':''}>${n} seconds</option>`).join('')}</select></label>
      </div>
      <label class="cat" style="background:transparent;padding:0"><input type="checkbox" id="auto" ${H.auto?'checked':''}>Show the leaderboard automatically after each question</label>
     </div>
     <div id="p-questions" role="tabpanel" aria-labelledby="t-questions" style="display:grid;gap:10px">
      <div class="row" style="justify-content:space-between"><span class="mute" style="font-weight:700">Untick a question to leave it out. Answers are shown here, so set this up before the projector is on.</span><span class="row" style="gap:8px"><button type="button" class="ghost sm" id="qall">Include all</button><button type="button" class="ghost sm" id="qnone">Exclude all</button></span></div>
+     <div class="pick"><label for="pickn" style="font-weight:800">Randomly pick</label><input id="pickn" type="number" min="1" max="${BANK.length}" value="${Math.min(15,BANK.length)}" inputmode="numeric"><span style="font-weight:800">questions</span><button type="button" class="sm" id="pickgo">🎲 Pick</button></div>
+     <p class="mute" id="pickmsg" style="margin:0;font-size:14px" aria-live="polite"></p>
      <div class="qlist" id="qlist"></div>
     </div>
     <p id="setupErr" class="err" hidden></p>
@@ -220,16 +226,35 @@ function hostSetup(){
   renderQList();refreshSetup();showTab(H.tab);
   $('#t-settings').onclick=()=>showTab('settings');
   $('#t-questions').onclick=()=>showTab('questions');
+  $('#pickgo').onclick=randomPick;
+  $('#pickn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();randomPick()}};
+  $('#order').onchange=()=>{H.order=$('#order').value};
   $('#qall').onclick=()=>{H.excl.clear();saveExcl();renderQList();refreshSetup()};
   $('#qnone').onclick=()=>{BANK.forEach(q=>H.excl.add(q.q));saveExcl();renderQList();refreshSetup()};
   $('#joinForm').onsubmit=e=>{e.preventDefault();const c=$('#jc').value.replace(/\D/g,'');if(c.length===6)location.search='?join='+c;};
   $('#setup').onsubmit=e=>{
     e.preventDefault();
-    H.count=+$('#count').value;H.dur=+$('#dur').value;H.auto=$('#auto').checked;
+    H.count=+$('#count').value;H.dur=+$('#dur').value;H.auto=$('#auto').checked;H.order=$('#order').value;
     if(!included().length){showSetupErr('Include at least one question.');return}
     if(libsMissing()){showSetupErr('The connection library didn’t load. Check your internet connection and refresh.');return}
     buildQuestions();openLobby();
   };
+}
+function spread(list,n){
+  // shuffle within each category, then take round-robin so categories stay balanced
+  const pools=shuffle(Object.keys(CATS).map(c=>shuffle(list.filter(q=>q.c===c))).filter(p=>p.length));
+  const out=[];let k=0;
+  while(out.length<n&&pools.some(p=>p.length)){const p=pools[k++%pools.length];if(p.length)out.push(p.pop())}
+  return out;
+}
+function randomPick(){
+  const n=Math.max(1,Math.min(BANK.length,Math.round(+$('#pickn').value||0)));
+  $('#pickn').value=n;
+  const keep=new Set(spread(BANK,n).map(q=>q.q));
+  H.excl=new Set(BANK.filter(q=>!keep.has(q.q)).map(q=>q.q));saveExcl();
+  renderQList();refreshSetup();
+  $('#count').value=String(n);
+  $('#pickmsg').textContent=`Picked ${n} at random. Pick again for a different mix, or tick and untick to adjust.`;
 }
 function showTab(t){
   H.tab=t;
@@ -263,11 +288,10 @@ function refreshSetup(){
 function showSetupErr(m){const e=$('#setupErr');e.textContent=m;e.hidden=false}
 
 function buildQuestions(){
-  // spread categories evenly: shuffle each pool, then interleave
   const inc=included();
-  const pools=Object.keys(CATS).map(c=>shuffle(inc.filter(q=>q.c===c))).filter(p=>p.length);
-  const out=[];let k=0;
-  while(out.length<H.count&&pools.some(p=>p.length)){const p=pools[k++%pools.length];if(p.length)out.push(p.pop())}
+  const out=H.order==='listed'
+    ? Object.keys(CATS).flatMap(c=>inc.filter(q=>q.c===c)).slice(0,H.count)
+    : shuffle(spread(inc,H.count));
   H.qs=out.map(q=>{const order=shuffle([0,1,2,3]);return{c:q.c,q:q.q,opts:order.map(i=>q.a[i]),correct:order.indexOf(0)}});
   H.cats=new Set(out.map(q=>q.c));
 }

@@ -45,6 +45,18 @@ input{font:inherit;font-size:20px;width:100%;padding:12px 16px;border-radius:14p
 .cat input{width:22px;height:22px;accent-color:var(--gold)}
 .cat:has(input:checked){border-color:var(--gold)}
 select{font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;background:#0006;color:var(--ink);border:2px solid #ffffff30;min-height:48px}
+.tabs{display:flex;gap:6px;background:#0004;border-radius:14px;padding:5px}
+.tabs button{flex:1;min-height:44px;background:transparent;font-size:16px;padding:8px 10px}
+.tabs button[aria-selected=true]{background:var(--card);box-shadow:inset 0 0 0 2px var(--gold)}
+.qlist{max-height:46vh;overflow:auto;display:grid;gap:14px;padding-right:6px}
+.qcat h3{font-family:"Baloo 2";font-size:20px;color:var(--gold);margin:0 0 6px}
+.qi{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:#0003;margin-bottom:6px;cursor:pointer}
+.qi input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--gold)}
+.qi:has(input:not(:checked)){opacity:.5}
+.qq{display:block;font-weight:700;font-size:15px;line-height:1.35}
+.qa{display:block;font-size:14px;color:#8fe3a3;margin-top:2px}
+button.sm{min-height:40px;padding:6px 14px;font-size:14px}
+[hidden]{display:none!important}
 label.f{display:grid;gap:6px;font-weight:700}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -164,9 +176,14 @@ const joinParam=(params.get('join')||'').replace(/\D/g,'').slice(0,6);
 /* =================================== HOST =================================== */
 const H={peer:null,code:'',players:new Map(),qs:[],i:-1,phase:'setup',tick:null,dur:20,qStart:0,answers:new Map(),cats:new Set(),count:16,lastBoard:new Map(),auto:true,round:null,next:null,back:null};
 
+function exclKey(){return 'ffq-excl-'+QUIZ}
+function loadExcl(){try{const a=JSON.parse(localStorage.getItem(exclKey())||'[]');return new Set(Array.isArray(a)?a:[])}catch(e){return new Set()}}
+function saveExcl(){try{localStorage.setItem(exclKey(),JSON.stringify([...H.excl]))}catch(e){}}
+const included=()=>BANK.filter(q=>!H.excl.has(q.q));
 function hostSetup(){
   H.phase='setup';
-  const counts={};BANK.forEach(q=>counts[q.c]=(counts[q.c]||0)+1);
+  if(!H.excl)H.excl=loadExcl();
+  H.tab=H.tab||'settings';
   view(`<div class="wrap"><div class="hero">
    <div>
     <a href="index.html" class="mute" style="font-weight:800;text-decoration:none">← All quizzes</a>
@@ -178,36 +195,81 @@ function hostSetup(){
       <button class="ghost">Join</button>
     </form>
    </div>
-   <form class="panel" id="setup" style="display:grid;gap:18px">
+   <form class="panel" id="setup" style="display:grid;gap:16px">
     <h2 style="font-size:30px">Host a game</h2>
-    <div class="cats">${Object.entries(CATS).map(([k,v])=>`<label class="cat"><input type="checkbox" name="cat" value="${k}" ${H.cats.has(k)?'checked':''}>${v.name} <span class="mute" style="margin-left:auto">${counts[k]}</span></label>`).join('')}</div>
-    <div class="row">
-     <label class="f">Questions<select id="count">${[...new Set([5,8,10,12,16,20,BANK.length])].filter(n=>n<=BANK.length).sort((a,b)=>a-b).map(n=>`<option value="${n}" ${n===H.count?'selected':''}>${n===BANK.length?n+' (all)':n}</option>`).join('')}</select></label>
-     <label class="f">Time per question<select id="dur">${[10,15,20,30].map(n=>`<option value="${n}" ${n===H.dur?'selected':''}>${n} seconds</option>`).join('')}</select></label>
+    <div class="tabs" role="tablist">
+     <button type="button" role="tab" id="t-settings" aria-controls="p-settings">Game settings</button>
+     <button type="button" role="tab" id="t-questions" aria-controls="p-questions">Questions <span id="qcount"></span></button>
     </div>
-    <label class="cat" style="background:transparent;padding:0"><input type="checkbox" id="auto" ${H.auto?'checked':''}>Show the leaderboard automatically after each question</label>
+    <div id="p-settings" role="tabpanel" aria-labelledby="t-settings" style="display:grid;gap:16px">
+     <div class="cats" id="cats"></div>
+     <div class="row">
+      <label class="f">Questions<select id="count"></select></label>
+      <label class="f">Time per question<select id="dur">${[10,15,20,30].map(n=>`<option value="${n}" ${n===H.dur?'selected':''}>${n} seconds</option>`).join('')}</select></label>
+     </div>
+     <label class="cat" style="background:transparent;padding:0"><input type="checkbox" id="auto" ${H.auto?'checked':''}>Show the leaderboard automatically after each question</label>
+    </div>
+    <div id="p-questions" role="tabpanel" aria-labelledby="t-questions" style="display:grid;gap:10px">
+     <div class="row" style="justify-content:space-between"><span class="mute" style="font-weight:700">Untick a question to leave it out. Answers are shown here, so set this up before the projector is on.</span><span class="row" style="gap:8px"><button type="button" class="ghost sm" id="qall">Include all</button><button type="button" class="ghost sm" id="qnone">Exclude all</button></span></div>
+     <div class="qlist" id="qlist"></div>
+    </div>
     <p id="setupErr" class="err" hidden></p>
     <button class="primary">Open the lobby</button>
    </form>
   </div></div>`);
+  renderQList();refreshSetup();showTab(H.tab);
+  $('#t-settings').onclick=()=>showTab('settings');
+  $('#t-questions').onclick=()=>showTab('questions');
+  $('#qall').onclick=()=>{H.excl.clear();saveExcl();renderQList();refreshSetup()};
+  $('#qnone').onclick=()=>{BANK.forEach(q=>H.excl.add(q.q));saveExcl();renderQList();refreshSetup()};
   $('#joinForm').onsubmit=e=>{e.preventDefault();const c=$('#jc').value.replace(/\D/g,'');if(c.length===6)location.search='?join='+c;};
   $('#setup').onsubmit=e=>{
     e.preventDefault();
-    H.cats=new Set([...document.querySelectorAll('input[name=cat]:checked')].map(i=>i.value));
     H.count=+$('#count').value;H.dur=+$('#dur').value;H.auto=$('#auto').checked;
-    if(!H.cats.size){showSetupErr('Pick at least one category.');return}
+    if(!included().length){showSetupErr('Include at least one question.');return}
     if(libsMissing()){showSetupErr('The connection library didn’t load. Check your internet connection and refresh.');return}
     buildQuestions();openLobby();
   };
+}
+function showTab(t){
+  H.tab=t;
+  for(const k of ['settings','questions']){const on=k===t;$('#t-'+k).setAttribute('aria-selected',on);$('#p-'+k).hidden=!on}
+}
+function renderQList(){
+  $('#qlist').innerHTML=Object.entries(CATS).map(([k,v])=>{
+    const qs=BANK.filter(q=>q.c===k);if(!qs.length)return'';
+    return`<div class="qcat"><h3>${esc(v.name)}</h3>${qs.map(q=>{const i=BANK.indexOf(q);return`<label class="qi"><input type="checkbox" data-i="${i}" ${H.excl.has(q.q)?'':'checked'}><span><span class="qq">${esc(q.q)}</span><span class="qa">✓ ${esc(q.a[0])}</span></span></label>`}).join('')}</div>`;
+  }).join('');
+  document.querySelectorAll('#qlist input').forEach(b=>b.onchange=()=>{const q=BANK[+b.dataset.i];if(b.checked)H.excl.delete(q.q);else H.excl.add(q.q);saveExcl();refreshSetup()});
+}
+function refreshSetup(){
+  const inc=included();const total=inc.length;
+  $('#qcount').textContent=`(${total} of ${BANK.length})`;
+  $('#cats').innerHTML=Object.entries(CATS).map(([k,v])=>{
+    const all=BANK.filter(q=>q.c===k);const on=all.filter(q=>!H.excl.has(q.q)).length;
+    return`<label class="cat"><input type="checkbox" data-cat="${k}" ${on?'checked':''}>${esc(v.name)} <span class="mute" style="margin-left:auto">${on}/${all.length}</span></label>`;
+  }).join('');
+  document.querySelectorAll('#cats input').forEach(b=>{
+    const all=BANK.filter(q=>q.c===b.dataset.cat);const on=all.filter(q=>!H.excl.has(q.q)).length;
+    b.indeterminate=on>0&&on<all.length;
+    b.onchange=()=>{all.forEach(q=>b.checked?H.excl.delete(q.q):H.excl.add(q.q));saveExcl();renderQList();refreshSetup()};
+  });
+  const sel=$('#count');const prev=sel.value?+sel.value:H.count;const wasAll=sel.dataset.max&&prev===+sel.dataset.max;
+  const opts=[...new Set([5,8,10,12,16,20,total])].filter(n=>n>0&&n<=total).sort((a,b)=>a-b);
+  let pick=wasAll||prev>=total?total:(opts.includes(prev)?prev:opts.filter(n=>n<=prev).pop()||total);
+  sel.innerHTML=opts.map(n=>`<option value="${n}" ${n===pick?'selected':''}>${n===total?n+' (all)':n}</option>`).join('')||'<option value="0">0</option>';
+  sel.dataset.max=total;
 }
 function showSetupErr(m){const e=$('#setupErr');e.textContent=m;e.hidden=false}
 
 function buildQuestions(){
   // spread categories evenly: shuffle each pool, then interleave
-  const pools=[...H.cats].map(c=>shuffle(BANK.filter(q=>q.c===c)));
+  const inc=included();
+  const pools=Object.keys(CATS).map(c=>shuffle(inc.filter(q=>q.c===c))).filter(p=>p.length);
   const out=[];let k=0;
   while(out.length<H.count&&pools.some(p=>p.length)){const p=pools[k++%pools.length];if(p.length)out.push(p.pop())}
   H.qs=out.map(q=>{const order=shuffle([0,1,2,3]);return{c:q.c,q:q.q,opts:order.map(i=>q.a[i]),correct:order.indexOf(0)}});
+  H.cats=new Set(out.map(q=>q.c));
 }
 
 function openLobby(){

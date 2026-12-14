@@ -19,6 +19,10 @@ Live, Kahoot-style classroom quizzes. The host picks a quiz on the projector; st
 
 Click a player's name in the lobby to remove them.
 
+### Choosing questions
+
+The setup panel has two tabs. **Game settings** has the categories, number of questions, timer and auto-leaderboard. **Questions** lists every question with its correct answer: untick any you want to leave out (or use Include all / Exclude all). Ticking or unticking a category on the settings tab does the same for all its questions. Your choices are remembered in that browser for each quiz. The Questions tab shows answers, so set it up before the projector is on.
+
 ## Adding a quiz
 
 1. Copy `quizzes/geek-festive-frenzy.json` to a new file, for example `quizzes/cyber-basics.json`. Use lower-case letters, numbers and hyphens in the name.

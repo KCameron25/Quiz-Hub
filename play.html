@@ -59,6 +59,9 @@ select{font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;backgrou
 .qform input,.qform textarea,.qform select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid #ffffff30;background:#0006;color:var(--ink);width:100%}
 .qform textarea{resize:vertical}
 .qform input.ok{border-color:#3fbf63}
+.ghbox{display:flex;gap:12px;align-items:center;background:#0003;border-radius:14px;padding:10px 12px}
+.ghbox>span:nth-child(2){flex:1}
+.ghdot{width:12px;height:12px;border-radius:50%;background:#9aa4ad;flex:none}.ghdot.on{background:#3fbf63;box-shadow:0 0 0 4px #3fbf6340}
 .qf3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 @media(max-width:700px){.qf3{grid-template-columns:minmax(0,1fr)}}
 .qi input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--gold)}
@@ -238,6 +241,15 @@ function hostSetup(){
     </div>
     <div id="p-questions" role="tabpanel" aria-labelledby="t-questions" style="display:grid;gap:10px">
      <div class="row" style="justify-content:space-between"><span class="mute" style="font-weight:700">Untick a question to leave it out. Answers are shown here, so set this up before the projector is on.</span><span class="row" style="gap:8px"><button type="button" class="ghost sm" id="qall">Include all</button><button type="button" class="ghost sm" id="qnone">Exclude all</button></span></div>
+     <div class="ghbox" id="ghbox"></div>
+     <div class="qform" id="ghform" hidden>
+      <h3>Connect GitHub</h3>
+      <p style="margin:0;font-size:14px">Paste a GitHub <b>fine-grained personal access token</b> that can only change this site’s repository (<span id="gh-repo"></span>), with <i>Contents: Read and write</i> permission. Create one at github.com → Settings → Developer settings → Personal access tokens → Fine-grained tokens.</p>
+      <label class="f">Access key<input id="gh-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="gh-remember" style="width:20px;height:20px;accent-color:var(--gold)">Remember on this computer (only tick this on your own computer)</label>
+      <p class="err" id="gh-err" hidden></p>
+      <div class="row" style="gap:8px"><button type="button" class="sm" id="gh-go" style="background:var(--gold);color:var(--on)">Connect</button><button type="button" class="ghost sm" id="gh-cancel">Cancel</button></div>
+     </div>
      <div class="row" style="gap:8px"><button type="button" class="sm" id="qadd" style="background:var(--gold);color:var(--on)">+ Add a question</button><button type="button" class="ghost sm" id="qdl">Download quiz file</button></div>
      <div id="qform" class="qform" hidden>
       <h3 id="qf-title">Add a question</h3>
@@ -245,6 +257,7 @@ function hostSetup(){
       <label class="f">Question<textarea id="qf-q" rows="2" maxlength="220"></textarea></label>
       <label class="f">Correct answer<input id="qf-a0" maxlength="90" class="ok"></label>
       <div class="qf3"><label class="f">Wrong answer 1<input id="qf-a1" maxlength="90"></label><label class="f">Wrong answer 2<input id="qf-a2" maxlength="90"></label><label class="f">Wrong answer 3<input id="qf-a3" maxlength="90"></label></div>
+      <p class="mute" id="qf-where" style="margin:0;font-size:14px"></p>
       <p class="err" id="qf-err" hidden></p>
       <div class="row" style="gap:8px"><button type="button" class="sm" id="qf-save" style="background:var(--gold);color:var(--on)">Save question</button><button type="button" class="ghost sm" id="qf-cancel">Cancel</button><span style="flex:1"></span><button type="button" class="ghost sm" id="qf-del" hidden>Delete</button></div>
      </div>
@@ -257,6 +270,7 @@ function hostSetup(){
    </form>
   </div></div>`);
   renderQList();refreshSetup();showTab(H.tab);
+  $('#gh-repo').textContent=GH.owner+'/'+GH.repo;
   $('#t-settings').onclick=()=>showTab('settings');
   $('#t-questions').onclick=()=>showTab('questions');
   $('#pickgo').onclick=randomPick;
@@ -264,7 +278,10 @@ function hostSetup(){
   $('#qdl').onclick=downloadQuiz;
   $('#qf-save').onclick=submitQForm;
   $('#qf-cancel').onclick=closeQForm;
-  $('#qf-del').onclick=()=>{if(H.editing)deleteCustom(H.editing)};
+  $('#qf-del').onclick=()=>{if(H.editing)deleteQuestion(H.editing)};
+  $('#gh-go').onclick=ghFormSubmit;$('#gh-cancel').onclick=()=>{$('#ghform').hidden=true;$('#gh-token').value=''};
+  $('#gh-token').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ghFormSubmit()}};
+  renderGH();
   $('#qform').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();submitQForm()}};
   $('#pickn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();randomPick()}};
   $('#order').onchange=()=>{H.order=$('#order').value};
@@ -311,18 +328,20 @@ function mergeCustom(){
   BANK=BASE.concat(CUSTOM.filter(x=>CATS[x.c]&&!inBase.has(x.q.toLowerCase())).map(x=>({...x,custom:true})));
 }
 function openQForm(item){
-  H.editing=item?item.id:null;
+  H.editing=item||null;
   const f=$('#qform');f.hidden=false;
-  $('#qf-title').textContent=item?'Edit your question':'Add a question';
-  $('#qf-cat').innerHTML=Object.entries(CATS).filter(([k])=>k!==CUSTOM_CAT).map(([k,v])=>`<option value="${esc(k)}">${esc(v.name)}</option>`).join('')+`<option value="${CUSTOM_CAT}">Your questions (new category)</option>`;
+  $('#qf-title').textContent=item?'Edit question':'Add a question';
+  $('#qf-cat').innerHTML=Object.entries(CATS).filter(([k])=>k!==CUSTOM_CAT).map(([k,v])=>`<option value="${esc(k)}">${esc(v.name)}</option>`).join('')+`<option value="${CUSTOM_CAT}">${CATS[CUSTOM_CAT]?esc(CATS[CUSTOM_CAT].name):'Your questions (new category)'}</option>`;
   $('#qf-cat').value=item?item.c:CUSTOM_CAT;
   $('#qf-q').value=item?item.q:'';
   ['a0','a1','a2','a3'].forEach((k,i)=>$('#qf-'+k).value=item?item.a[i]:'');
   $('#qf-err').hidden=true;$('#qf-del').hidden=!item;
+  $('#qf-where').textContent=GH.ok?'Saves straight to GitHub for every computer.':'Saves in this browser only. Connect GitHub to save for every computer.';
   $('#qf-q').focus();
 }
 function closeQForm(){$('#qform').hidden=true;H.editing=null}
-function submitQForm(){
+function qfBusy(on){['qf-save','qf-del','qf-cancel'].forEach(id=>{const b=$('#'+id);if(b)b.disabled=on});$('#qf-save').textContent=on?'Saving…':'Save question'}
+async function submitQForm(){
   const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
   const q=clean($('#qf-q').value).slice(0,220);
   const a=['a0','a1','a2','a3'].map(k=>clean($('#qf-'+k).value).slice(0,90));
@@ -331,17 +350,118 @@ function submitQForm(){
   if(q.length<5)return err('Type a question.');
   if(a.some(x=>!x))return err('Fill in the correct answer and all three wrong answers.');
   if(new Set(a.map(x=>x.toLowerCase())).size<4)return err('All four answers need to be different.');
-  if(BANK.some(x=>x.q.toLowerCase()===q.toLowerCase()&&x.id!==H.editing))return err('That question is already in the list.');
-  if(H.editing){const it=CUSTOM.find(x=>x.id===H.editing);if(it){H.excl.delete(it.q);Object.assign(it,{c,q,a})}}
-  else CUSTOM.push({id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),c,q,a});
-  if(!saveCustom())return err('Couldn’t save in this browser (storage may be blocked).');
-  const wasEdit=!!H.editing;saveExcl();mergeCustom();closeQForm();renderQList();refreshSetup();
-  $('#pickmsg').textContent=wasEdit?'Question updated.':'Question added and saved in this browser.';
+  const ed=H.editing;
+  if(BANK.some(x=>x.q.toLowerCase()===q.toLowerCase()&&x!==ed))return err('That question is already in the list.');
+  const wasEdit=!!ed;
+  if(GH.ok){
+    qfBusy(true);
+    try{
+      await ghCommit(d=>{
+        ensureCat(d,c);
+        const k=ed?ed.q.toLowerCase():null;
+        const i=k?d.questions.findIndex(x=>x.q.toLowerCase()===k):-1;
+        if(i>=0)d.questions[i]={c,q,a};else d.questions.push({c,q,a});
+      },(wasEdit?'Edit':'Add')+' question: '+q.slice(0,60));
+      if(ed&&ed.custom){CUSTOM=CUSTOM.filter(x=>x.id!==ed.id);saveCustom()}
+      if(ed)H.excl.delete(ed.q);
+    }catch(e){qfBusy(false);return err('Couldn’t save to GitHub: '+e.message)}
+    qfBusy(false);
+  }else{
+    if(ed&&ed.custom){const it=CUSTOM.find(x=>x.id===ed.id);if(it){H.excl.delete(it.q);Object.assign(it,{c,q,a})}}
+    else CUSTOM.push({id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),c,q,a});
+    if(!saveCustom())return err('Couldn’t save in this browser (storage may be blocked).');
+  }
+  saveExcl();mergeCustom();closeQForm();renderQList();refreshSetup();
+  $('#pickmsg').textContent=(wasEdit?'Question updated':'Question added')+(GH.ok?' and saved to GitHub.':' and saved in this browser.');
 }
-function deleteCustom(id){
-  const it=CUSTOM.find(x=>x.id===id);if(!it)return;
-  CUSTOM=CUSTOM.filter(x=>x.id!==id);H.excl.delete(it.q);saveCustom();saveExcl();mergeCustom();closeQForm();renderQList();refreshSetup();
-  $('#pickmsg').textContent='Question deleted.';
+async function deleteQuestion(item){
+  if(!item)return;
+  if(GH.ok&&!item.custom){
+    qfBusy(true);
+    try{await ghCommit(d=>{const k=item.q.toLowerCase();d.questions=d.questions.filter(x=>x.q.toLowerCase()!==k)},'Delete question: '+item.q.slice(0,60))}
+    catch(e){qfBusy(false);const el=$('#qf-err');el.textContent='Couldn’t delete on GitHub: '+e.message;el.hidden=false;return}
+    qfBusy(false);
+  }else{CUSTOM=CUSTOM.filter(x=>x.id!==item.id);saveCustom()}
+  H.excl.delete(item.q);saveExcl();mergeCustom();closeQForm();renderQList();refreshSetup();
+  $('#pickmsg').textContent='Question deleted'+(GH.ok&&!item.custom?' from GitHub.':'.');
+}
+function ensureCat(d,c){d.categories=d.categories||{};if(!d.categories[c])d.categories[c]={name:c===CUSTOM_CAT?'Your questions':c}}
+
+/* ---------- GitHub direct saving ---------- */
+const GH={ok:false,token:'',owner:'',repo:'',branch:'main',login:''};
+(function(){
+  const h=location.hostname;const seg=location.pathname.split('/').filter(Boolean);
+  if(/\.github\.io$/i.test(h)&&seg.length&&!/\.html$/i.test(seg[0])){GH.owner=h.split('.')[0];GH.repo=seg[0]}
+  else{GH.owner='KCameron25';GH.repo='Festive-Frenzy'}
+})();
+const GH_KEY='ffq-gh-token';
+function ghStored(){try{return sessionStorage.getItem(GH_KEY)||localStorage.getItem(GH_KEY)||''}catch(e){return''}}
+function ghStore(t,remember){try{sessionStorage.removeItem(GH_KEY);localStorage.removeItem(GH_KEY);if(t)(remember?localStorage:sessionStorage).setItem(GH_KEY,t)}catch(e){}}
+const b64e=s=>btoa(unescape(encodeURIComponent(s)));
+const b64d=s=>decodeURIComponent(escape(atob(String(s).replace(/\s/g,''))));
+async function gh(path,opt={}){
+  const r=await fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo+path,{...opt,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+GH.token,'X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})},cache:'no-store'});
+  if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(e){}
+    throw new Error(r.status===401?'the access key isn’t valid or has expired':r.status===403||r.status===404?'the access key can’t write to '+GH.owner+'/'+GH.repo:r.status===409?'someone else saved at the same moment, please try again':(m||('error '+r.status)))}
+  return r.json();
+}
+async function ghGetJson(file){const f=await gh('/contents/'+file+'?ref='+GH.branch);return{sha:f.sha,data:JSON.parse(b64d(f.content))}}
+async function ghPutJson(file,data,sha,msg){return gh('/contents/'+file,{method:'PUT',body:JSON.stringify({message:msg,content:b64e(JSON.stringify(data,null,1)+'\n'),sha,branch:GH.branch})})}
+async function ghCommit(change,msg){
+  const file='quizzes/'+QUIZ+'.json';
+  const {sha,data}=await ghGetJson(file);
+  data.questions=Array.isArray(data.questions)?data.questions:[];
+  change(data);
+  if(data.categories&&data.categories[CUSTOM_CAT]&&!data.questions.some(q=>q.c===CUSTOM_CAT))delete data.categories[CUSTOM_CAT];
+  await ghPutJson(file,data,sha,msg+' (via Quiz Hub)');
+  // adopt the saved file as the quiz
+  H.quizData=data;CATS=data.categories||{};
+  BASE=data.questions.filter(q=>q&&CATS[q.c]&&typeof q.q==='string'&&Array.isArray(q.a)&&q.a.length===4);
+  try{
+    const ix=await ghGetJson('quizzes/index.json');const e=Array.isArray(ix.data)&&ix.data.find(x=>x.id===QUIZ);
+    if(e){const n=BASE.length,cats=Object.values(CATS).map(c=>c.name);
+      if(e.questions!==n||JSON.stringify(e.categories)!==JSON.stringify(cats)){e.questions=n;e.categories=cats;await ghPutJson('quizzes/index.json',ix.data,ix.sha,'Update '+QUIZ+' question count (via Quiz Hub)')}}
+  }catch(e){/* the quiz itself saved; the hub count can catch up next time */}
+}
+async function ghConnect(token,remember){
+  GH.token=token.trim();
+  const r=await gh('');
+  if(!r.permissions||!r.permissions.push)throw new Error('the access key can’t write to '+GH.owner+'/'+GH.repo);
+  GH.branch=r.default_branch||'main';GH.ok=true;ghStore(GH.token,remember);
+  if(CUSTOM.length){
+    const mine=CUSTOM.slice();
+    await ghCommit(d=>{const have=new Set(d.questions.map(x=>x.q.toLowerCase()));mine.forEach(x=>{if(!have.has(x.q.toLowerCase())){ensureCat(d,x.c);d.questions.push({c:x.c,q:x.q,a:x.a})}})},'Add '+mine.length+' saved question'+(mine.length===1?'':'s'));
+    CUSTOM=[];saveCustom();mergeCustom();
+    return mine.length;
+  }
+  return 0;
+}
+function ghDisconnect(){GH.ok=false;GH.token='';ghStore('',false)}
+function renderGH(){
+  const box=$('#ghbox');if(!box)return;
+  box.innerHTML=GH.ok
+    ?`<span class="ghdot on"></span><span><b>Saving to GitHub</b> <span class="mute">(${esc(GH.owner)}/${esc(GH.repo)})</span><br><span class="mute" style="font-size:14px">New and edited questions save for every computer. Other computers see changes within a few minutes.</span></span><button type="button" class="ghost sm" id="ghoff">Disconnect</button>`
+    :`<span class="ghdot"></span><span><b>Saving in this browser only</b><br><span class="mute" style="font-size:14px">Connect GitHub to save questions for every computer.</span></span><button type="button" class="sm" id="ghon" style="background:var(--gold);color:var(--on)">Connect GitHub</button>`;
+  const on=$('#ghon'),off=$('#ghoff');
+  if(on)on.onclick=()=>{$('#ghform').hidden=false;$('#gh-token').focus()};
+  if(off)off.onclick=()=>{ghDisconnect();renderGH();renderQList();$('#pickmsg').textContent='Disconnected from GitHub. The access key was removed from this computer.'};
+}
+async function ghFormSubmit(){
+  const t=$('#gh-token').value;const e=$('#gh-err');e.hidden=true;
+  if(t.trim().length<20){e.textContent='Paste your GitHub access key.';e.hidden=false;return}
+  const b=$('#gh-go');b.disabled=true;b.textContent='Connecting…';
+  try{
+    const n=await ghConnect(t,$('#gh-remember').checked);
+    $('#ghform').hidden=true;$('#gh-token').value='';
+    renderGH();renderQList();refreshSetup();
+    $('#pickmsg').textContent='Connected to GitHub.'+(n?` Uploaded ${n} question${n===1?'':'s'} saved in this browser.`:'');
+  }catch(err){GH.ok=false;GH.token='';e.textContent='Couldn’t connect: '+err.message+'.';e.hidden=false}
+  b.disabled=false;b.textContent='Connect';
+}
+async function ghAutoConnect(){
+  const t=ghStored();if(!t)return;
+  try{GH.token=t;const r=await gh('');if(r.permissions&&r.permissions.push){GH.ok=true;GH.branch=r.default_branch||'main'}}catch(e){GH.ok=false;GH.token=''}
+  if($('#ghbox')){renderGH();renderQList()}
 }
 function downloadQuiz(){
   const cats={...CATS};
@@ -353,9 +473,9 @@ function downloadQuiz(){
 function renderQList(){
   $('#qlist').innerHTML=Object.entries(CATS).map(([k,v])=>{
     const qs=BANK.filter(q=>q.c===k);if(!qs.length)return'';
-    return`<div class="qcat"><h3>${esc(v.name)}</h3>${qs.map(q=>{const i=BANK.indexOf(q);return`<div class="qi"><input type="checkbox" id="qi${i}" data-i="${i}" ${H.excl.has(q.q)?'':'checked'}><label for="qi${i}"><span class="qq">${q.custom?'<span class="yours">Yours</span> ':''}${esc(q.q)}</span><span class="qa">✓ ${esc(q.a[0])}</span></label>${q.custom?`<button type="button" class="ghost sm qedit" data-id="${esc(q.id)}">Edit</button>`:''}</div>`}).join('')}</div>`;
+    return`<div class="qcat"><h3>${esc(v.name)}</h3>${qs.map(q=>{const i=BANK.indexOf(q);return`<div class="qi"><input type="checkbox" id="qi${i}" data-i="${i}" ${H.excl.has(q.q)?'':'checked'}><label for="qi${i}"><span class="qq">${q.custom?'<span class="yours">Yours</span> ':''}${esc(q.q)}</span><span class="qa">✓ ${esc(q.a[0])}</span></label>${q.custom||GH.ok?`<button type="button" class="ghost sm qedit" data-i="${i}">Edit</button>`:''}</div>`}).join('')}</div>`;
   }).join('');
-  document.querySelectorAll('#qlist .qedit').forEach(b=>b.onclick=()=>openQForm(CUSTOM.find(x=>x.id===b.dataset.id)));
+  document.querySelectorAll('#qlist .qedit').forEach(b=>b.onclick=()=>openQForm(BANK[+b.dataset.i]));
   document.querySelectorAll('#qlist input').forEach(b=>b.onchange=()=>{const q=BANK[+b.dataset.i];if(b.checked)H.excl.delete(q.q);else H.excl.add(q.q);saveExcl();refreshSetup()});
 }
 function refreshSetup(){
@@ -737,7 +857,7 @@ else{
     BASE=(d.questions||[]).filter(q=>q&&CATS[q.c]&&typeof q.q==='string'&&Array.isArray(q.a)&&q.a.length===4);
     H.quizData=d;CUSTOM=loadCustom();mergeCustom();
     H.cats=new Set(Object.keys(CATS));H.count=Math.min(+d.defaultCount||16,BANK.length);
-    document.title=TITLE;hostSetup();
+    document.title=TITLE;hostSetup();ghAutoConnect();
   }).catch(()=>view(`<div class="wrap center"><h2 style="font-size:40px">Quiz not found</h2><p class="mute">Couldn’t load that quiz.</p><a class="primary" href="index.html" style="padding:12px 22px;border-radius:14px;text-decoration:none">Back to all quizzes</a></div>`));
 }
 }

@@ -35,7 +35,17 @@ To use a random selection, type a number next to **Randomly pick** and select **
 
 On the **Questions** tab, select **+ Add a question**. Choose a category (or *Your questions* for a new one), type the question, the correct answer and three wrong answers, then **Save question**. Your questions show a *Yours* badge and can be edited or deleted.
 
-They're saved in that browser only. To make them permanent on every computer, select **Download quiz file**. It downloads the whole quiz with your questions included, named the same as the quiz (for example `merry-ethicmas.json`). Upload it to the `quizzes` folder on GitHub to replace the old file, and update the question count in `quizzes/index.json`.
+#### Saving straight to GitHub
+
+Select **Connect GitHub** on the Questions tab and paste a GitHub fine-grained personal access token. Once connected, every question you add, edit or delete is saved straight to the quiz file in this repository (and the hub's question count is updated), so it appears on every computer within a few minutes. Questions already saved in that browser are uploaded when you connect. While connected, every question has an **Edit** button, including the built-in ones.
+
+To create the token: GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token. Under *Repository access* choose **Only select repositories** and pick this repository. Under *Permissions → Repository permissions* set **Contents** to **Read and write**. Give it an expiry date.
+
+The token is kept for that browser tab only unless you tick **Remember on this computer**. Only tick that on your own computer, and use **Disconnect** to remove it. Because the token can only change this repository, the worst case if it leaks is changes to the quiz site, which can be undone from the repository's history on GitHub.
+
+#### Without GitHub
+
+If you're not connected, questions are saved in that browser only. To make them permanent on every computer, select **Download quiz file**. It downloads the whole quiz with your questions included, named the same as the quiz (for example `merry-ethicmas.json`). Upload it to the `quizzes` folder on GitHub to replace the old file, and update the question count in `quizzes/index.json`.
 
 ### Quiz themes
 

@@ -10,7 +10,19 @@
    "Sci-fi & geek TV",
    "Anime",
    "Video games"
-  ]
+  ],
+  "theme": {
+   "bg": "#0b3527",
+   "glow1": "#16634a",
+   "glow2": "#5a1420",
+   "card": "#13573f",
+   "ink": "#fff8ec",
+   "mute": "#b9d7c8",
+   "accent": "#f2c14e",
+   "onAccent": "#2b1d00",
+   "lead": "#8a6a12",
+   "snow": true
+  }
  },
  {
   "id": "merry-ethicmas",
@@ -23,6 +35,18 @@
    "Hacking the Workshop",
    "Santa’s algorithms",
    "Workshop conduct"
-  ]
+  ],
+  "theme": {
+   "bg": "#0c1630",
+   "glow1": "#1f3f86",
+   "glow2": "#43205e",
+   "card": "#1b2d5c",
+   "ink": "#f3f7ff",
+   "mute": "#b8c6e6",
+   "accent": "#8fd8ff",
+   "onAccent": "#06213a",
+   "lead": "#2a6c96",
+   "snow": true
+  }
  }
 ]

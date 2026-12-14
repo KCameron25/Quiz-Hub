@@ -4,75 +4,101 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quiz Hub</title>
-<meta name="description" content="Pick a live classroom quiz to host on the big screen, or enter a game code to join one on your phone.">
+<meta name="description" content="Blackpool School of Computing Quiz Hub. Pick a live classroom quiz to host on the big screen, or enter a game code to join one on your phone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Baloo+2:wght@800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b3527;--card:#13573f;--ink:#fff8ec;--mute:#b9d7c8;--gold:#f2c14e;color-scheme:dark}
+:root{--bg:#0d0f12;--surface:#171a1f;--line:#2a2f37;--ink:#f5f7fa;--mute:#a7b0bb;--teal:#3fb8ad;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 20% 0%,#16634a 0,transparent 55%),radial-gradient(ellipse at 90% 100%,#5a1420 0,transparent 50%),var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Sora,Nunito,sans-serif;line-height:1.05;margin:0}
 a{color:inherit}
-button,.btn{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 22px;font-weight:800;color:#2b1d00;background:var(--gold);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.ghost{background:transparent;color:var(--ink);border:2px solid #ffffff40}
-button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-input{font:inherit;font-size:20px;padding:12px 16px;border-radius:14px;border:2px solid #ffffff30;background:#0006;color:var(--ink);width:100%}
-.wrap{max-width:1240px;margin:0 auto;padding:32px clamp(16px,3vw,40px) 48px;display:grid;gap:28px}
+button,.btn{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:48px;padding:10px 22px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+input{font:inherit;font-size:20px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:#0b0d10;color:var(--ink);width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:28px clamp(16px,3vw,40px) 56px;display:grid;gap:30px;position:relative}
 .mute{color:var(--mute)}
-.logos{display:inline-flex;justify-self:start;width:fit-content;align-items:center;gap:18px;background:#fff;border-radius:16px;padding:10px 18px;max-width:100%;flex-wrap:wrap}
+.logos{display:inline-flex;justify-self:start;width:fit-content;align-items:center;gap:22px;background:#fff;border-radius:14px;padding:12px 22px;max-width:100%;flex-wrap:wrap}
 .logos img{height:64px;width:auto;display:block;max-width:100%}
-.logos.sm{gap:12px;padding:8px 12px;border-radius:12px}.logos.sm img{height:38px}
-
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
-.top h1{font-size:clamp(48px,7vw,84px);color:var(--gold)}
-.join{background:#00000038;border:1px solid #ffffff1f;border-radius:22px;padding:20px;display:grid;gap:10px}
+.band{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#12161b,var(--bg))}
+.rings{position:absolute;right:-120px;top:50%;width:620px;height:620px;transform:translateY(-50%);opacity:.5;pointer-events:none}
+.rings circle{fill:none;stroke:var(--teal);stroke-linecap:round}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end;position:relative}
+.top h1{font-size:clamp(48px,7vw,88px);letter-spacing:-.02em}
+.top h1 b{color:var(--teal)}
+.join{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:10px}
 .join form{display:flex;gap:10px}
-@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+.join button{background:var(--teal);color:#04201d}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.rings{opacity:.25}}
 </style>
-<div class="wrap">
- <div class="logos" style="padding:12px 22px"><img src="assets/bfc-logo.png" alt="Blackpool and The Fylde College"><img src="assets/school-of-computing.png" alt="Blackpool School of Computing"></div>
- <header class="top">
-  <div>
-   <h1>Quiz Hub</h1>
-   <p style="font-size:20px;max-width:34em;margin:12px 0 0">Choose a quiz to host on the big screen. Students join on their phones by scanning the QR code in the lobby.</p>
-  </div>
-  <div class="join">
-   <label for="code" style="font-weight:800">Joining a game? Enter the code on the big screen</label>
-   <form id="jf"><input id="code" inputmode="numeric" maxlength="7" placeholder="6-digit code" autocomplete="off"><button>Join</button></form>
-   <p id="jerr" class="mute" hidden style="margin:0">Codes are 6 digits.</p>
-  </div>
- </header>
+<div class="band">
+ <svg class="rings" viewBox="0 0 600 600" aria-hidden="true">
+  <g transform="translate(300 300)">
+   <circle r="280" stroke-width="3" stroke-dasharray="120 18 40 22 200 30"/>
+   <circle r="240" stroke-width="3" stroke-dasharray="60 16 180 24 90 20"/>
+   <circle r="200" stroke-width="3" stroke-dasharray="150 20 30 18 70 26"/>
+   <circle r="160" stroke-width="3" stroke-dasharray="40 14 110 22 60 18"/>
+   <circle r="120" stroke-width="3" stroke-dasharray="90 16 30 20 50 14"/>
+   <circle r="80" stroke-width="3" stroke-dasharray="50 14 70 18"/>
+   <circle r="40" stroke-width="3" stroke-dasharray="30 12 40 14"/>
+  </g>
+ </svg>
+ <div class="wrap">
+  <div class="logos"><img src="assets/bfc-logo.png" alt="Blackpool and The Fylde College"><img src="assets/school-of-computing.png" alt="Blackpool School of Computing"></div>
+  <header class="top">
+   <div>
+    <h1>Quiz <b>Hub</b></h1>
+    <p style="font-size:20px;max-width:34em;margin:14px 0 0">Choose a quiz to host on the big screen. Students join on their phones by scanning the QR code in the lobby.</p>
+   </div>
+   <div class="join">
+    <label for="code" style="font-weight:800">Joining a game? Enter the code on the big screen</label>
+    <form id="jf"><input id="code" inputmode="numeric" maxlength="7" placeholder="6-digit code" autocomplete="off"><button>Join</button></form>
+    <p id="jerr" class="mute" hidden style="margin:0">Codes are 6 digits.</p>
+   </div>
+  </header>
+ </div>
+</div>
 
 <style>
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.card{background:var(--card);border-radius:22px;padding:22px;display:grid;gap:12px;align-content:start;box-shadow:inset 0 -6px 0 #0003}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{--qbg:#13573f;--qink:#fff;--qmute:#ccc;--qacc:#f2c14e;--qon:#222;--qg1:transparent;--qg2:transparent;
+ position:relative;overflow:hidden;border-radius:20px;padding:24px;display:grid;gap:12px;align-content:start;color:var(--qink);
+ background:radial-gradient(ellipse at 10% 0%,var(--qg1) 0,transparent 60%),radial-gradient(ellipse at 100% 100%,var(--qg2) 0,transparent 55%),var(--qbg);
+ border:1px solid #ffffff18;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
 .card .em{font-size:54px;line-height:1}
-.card h2{font-size:32px}
+.card h2{font-family:"Baloo 2",Nunito,sans-serif;font-size:34px;color:var(--qacc)}
+.card p{margin:0;color:var(--qmute)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{background:#0004;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
-.card .btn{justify-self:start;margin-top:6px}
+.chips span{background:#0005;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+.card .btn{justify-self:start;margin-top:6px;background:var(--qacc);color:var(--qon)}
+.card.snowy::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff7 50%,transparent 51%),radial-gradient(2px 2px at 110px 90px,#fff5 50%,transparent 51%),radial-gradient(3px 3px at 60px 150px,#fff5 50%,transparent 51%);background-size:180px 180px}
+.card>*{position:relative}
 </style>
+<main class="wrap">
  <section>
-  <h2 style="font-size:28px;margin-bottom:14px">Quizzes</h2>
+  <h2 style="font-size:28px;margin-bottom:16px">Quizzes</h2>
   <div class="grid" id="list"><p class="mute">Loading quizzes…</p></div>
  </section>
-</div>
+</main>
 
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col=v=>typeof v==='string'&&/^#[0-9a-f]{3,8}$/i.test(v)?v:null;
+const vars=t=>{t=t||{};const m={bg:'--qbg',ink:'--qink',mute:'--qmute',accent:'--qacc',onAccent:'--qon',glow1:'--qg1',glow2:'--qg2'};return Object.entries(m).map(([k,v])=>col(t[k])?`${v}:${t[k]}`:'').filter(Boolean).join(';')};
 const list=document.getElementById('list');
 fetch('quizzes/index.json',{cache:'no-store'}).then(r=>r.json()).then(qs=>{
-  list.innerHTML=qs.filter(q=>/^[a-z0-9-]+$/.test(q.id)).map(q=>`<article class="card">
+  list.innerHTML=qs.filter(q=>/^[a-z0-9-]+$/.test(q.id)).map(q=>`<article class="card ${q.theme&&q.theme.snow?'snowy':''}" style="${vars(q.theme)}">
     <div class="em" aria-hidden="true">${esc(q.emoji||'❓')}</div>
     <h2>${esc(q.title)}</h2>
-    <p class="mute" style="margin:0">${esc(q.description||'')}</p>
+    <p>${esc(q.description||'')}</p>
     <div class="chips"><span>${+q.questions||0} questions</span>${(q.categories||[]).map(c=>`<span>${esc(c)}</span>`).join('')}</div>
     <a class="btn" href="play.html?quiz=${q.id}">Host this quiz</a>
   </article>`).join('')||'<p class="mute">No quizzes yet.</p>';

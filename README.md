@@ -31,6 +31,10 @@ To use a random selection, type a number next to **Randomly pick** and select **
 2. Edit the `title`, `description`, `categories` and `questions`. Each question has a category key `c`, the question `q` and exactly four answers in `a`. **The first answer is always the correct one** (answers are shuffled when the game starts).
 3. Add an entry to `quizzes/index.json` with the same `id` (the file name without `.json`), a title, an emoji, a short description, the number of questions and the category names.
 
+### Quiz themes
+
+Each quiz's look is set by the `theme` in its entry in `quizzes/index.json`: `bg` (background), `glow1` and `glow2` (the two background glows), `card` (panels and buttons), `ink` (text), `mute` (secondary text), `accent` (titles and main buttons), `onAccent` (text on accent buttons), `lead` (the leader's row on the leaderboard) and `snow` (true or false). Colours are hex codes such as `#0b3527`. The Quiz Hub itself uses the School of Computing look and isn't affected by quiz themes.
+
 ## Notes
 
 - Phones connect to the host screen through the free PeerJS service. It won't connect inside preview windows (such as the Claude app's preview), so always open the site in a normal browser. If a network blocks it, a phone hotspot usually works.

@@ -48,5 +48,30 @@
    "lead": "#2a6c96",
    "snow": true
   }
+ },
+ {
+  "id": "santas-information-systems",
+  "title": "Santa’s Information Systems",
+  "emoji": "🎁",
+  "description": "Information systems basics, Santa’s Workshop style: components, databases and system types.",
+  "questions": 19,
+  "categories": [
+   "Why IS matter",
+   "IS components",
+   "Architecture & databases",
+   "IS types & BI"
+  ],
+  "theme": {
+   "bg": "#3a0d12",
+   "glow1": "#7a1a24",
+   "glow2": "#1d4a2f",
+   "card": "#5a1720",
+   "ink": "#fff6ee",
+   "mute": "#e8c9c4",
+   "accent": "#ffd166",
+   "onAccent": "#3a1a00",
+   "lead": "#8a5a10",
+   "snow": true
+  }
  }
 ]

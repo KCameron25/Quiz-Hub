@@ -1,0 +1,212 @@
+{
+ "title": "Santa’s Information Systems",
+ "emoji": "🎁",
+ "description": "A Christmas quiz on information systems basics: why they matter, their five components, architecture and databases, and the main system types, all inside Santa’s Workshop.",
+ "defaultCount": 19,
+ "categories": {
+  "why": {
+   "name": "Why IS matter"
+  },
+  "parts": {
+   "name": "IS components"
+  },
+  "arch": {
+   "name": "Architecture & databases"
+  },
+  "types": {
+   "name": "IS types & BI"
+  }
+ },
+ "questions": [
+  {
+   "c": "why",
+   "q": "Elves in different countries use email, video calls and shared files to plan toy production together. Which benefit of information systems is this?",
+   "a": [
+    "Communication and collaboration",
+    "Data redundancy",
+    "Vendor lock-in",
+    "Hardware depreciation"
+   ]
+  },
+  {
+   "c": "why",
+   "q": "Which of these is an EXTERNAL stakeholder of Santa’s Workshop?",
+   "a": [
+    "Children ordering presents",
+    "Toy-making elves",
+    "Workshop managers",
+    "The elf IT team"
+   ]
+  },
+  {
+   "c": "why",
+   "q": "Santa now sells toys online to customers all over the world. Information systems supporting trade across borders is an example of…",
+   "a": [
+    "Globalisation",
+    "Normalisation",
+    "Virtualisation",
+    "Decentralisation"
+   ]
+  },
+  {
+   "c": "why",
+   "q": "Raw readings from the sleigh’s sensors are data. Once they’re processed into a clear weekly delivery report, they become…",
+   "a": [
+    "Information",
+    "Metadata",
+    "Software",
+    "Noise"
+   ]
+  },
+  {
+   "c": "parts",
+   "q": "Which list gives the five components of an information system?",
+   "a": [
+    "People, hardware, software, data, networks",
+    "Input, processing, output, storage, memory",
+    "People, product, price, place, promotion",
+    "Hardware, firmware, middleware, malware, freeware"
+   ]
+  },
+  {
+   "c": "parts",
+   "q": "The elves’ tablets and barcode scanners in the toy warehouse are which component of the information system?",
+   "a": [
+    "Hardware",
+    "Software",
+    "Data",
+    "Networks"
+   ]
+  },
+  {
+   "c": "parts",
+   "q": "The Naughty and Nice records stored about every child are which component?",
+   "a": [
+    "Data",
+    "People",
+    "Hardware",
+    "Networks"
+   ]
+  },
+  {
+   "c": "parts",
+   "q": "The elves were never trained on the new stock system, so orders keep being entered wrongly. Which component is failing?",
+   "a": [
+    "People",
+    "Hardware",
+    "Networks",
+    "Software"
+   ]
+  },
+  {
+   "c": "parts",
+   "q": "The workshop Wi-Fi goes down, so the tablets can’t reach the central stock system. Which component has failed?",
+   "a": [
+    "Networks",
+    "Data",
+    "People",
+    "Software"
+   ]
+  },
+  {
+   "c": "arch",
+   "q": "What does DBMS stand for?",
+   "a": [
+    "Database Management System",
+    "Data Backup and Monitoring Service",
+    "Digital Business Modelling Software",
+    "Distributed Billing Management System"
+   ]
+  },
+  {
+   "c": "arch",
+   "q": "The elves’ tablets request toy stock levels from a central server that holds the database. What architecture is this?",
+   "a": [
+    "Client-server",
+    "Peer-to-peer",
+    "Standalone",
+    "Mainframe-only"
+   ]
+  },
+  {
+   "c": "arch",
+   "q": "In a three-tier architecture, what are the three tiers?",
+   "a": [
+    "Presentation, application (logic) and data",
+    "Input, process and output",
+    "Hardware, software and network",
+    "Front end, firewall and backup"
+   ]
+  },
+  {
+   "c": "arch",
+   "q": "Santa wants to analyse ten years of present orders to spot trends. Which is best suited?",
+   "a": [
+    "A data warehouse",
+    "The live transactional database",
+    "A spreadsheet on one elf’s laptop",
+    "The backup tapes"
+   ]
+  },
+  {
+   "c": "arch",
+   "q": "Which language do the elves use to query and update the toy database?",
+   "a": [
+    "SQL",
+    "HTML",
+    "CSS",
+    "XML"
+   ]
+  },
+  {
+   "c": "types",
+   "q": "Every present order is recorded the moment it is placed. Which type of information system does this?",
+   "a": [
+    "Transaction Processing System (TPS)",
+    "Executive Information System (EIS)",
+    "Decision Support System (DSS)",
+    "Expert System (ES)"
+   ]
+  },
+  {
+   "c": "types",
+   "q": "Workshop managers get a standard weekly report of toys made per department. Which type of system produces this?",
+   "a": [
+    "Management Information System (MIS)",
+    "Transaction Processing System (TPS)",
+    "Executive Information System (EIS)",
+    "Customer Relationship Management (CRM)"
+   ]
+  },
+  {
+   "c": "types",
+   "q": "Santa models “what if a snowstorm closes the North Atlantic route?” to compare delivery plans. Which type of system supports this?",
+   "a": [
+    "Decision Support System (DSS)",
+    "Transaction Processing System (TPS)",
+    "Management Information System (MIS)",
+    "Office Automation System (OAS)"
+   ]
+  },
+  {
+   "c": "types",
+   "q": "Santa’s high-level dashboard shows key figures and trends for the whole North Pole at a glance. Which type of system is this?",
+   "a": [
+    "Executive Information System (EIS)",
+    "Transaction Processing System (TPS)",
+    "Office Automation System (OAS)",
+    "Knowledge Work System (KWS)"
+   ]
+  },
+  {
+   "c": "types",
+   "q": "One integrated system links toy-making, stock, elf HR and finance across the whole workshop. What is it?",
+   "a": [
+    "Enterprise Resource Planning (ERP)",
+    "Decision Support System (DSS)",
+    "Content Management System (CMS)",
+    "Point of Sale (POS)"
+   ]
+  }
+ ]
+}
